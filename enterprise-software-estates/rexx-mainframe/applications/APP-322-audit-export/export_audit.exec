@@ -1,0 +1,5 @@
+/* Export an audit range and report record count */
+ARG start_date end_date
+IF start_date = '' | end_date = '' THEN EXIT 8
+'ALLOC FI(AUDITOUT) DA(AUDIT.EXPORT) SHR'
+SAY 'Audit export complete'

@@ -1,0 +1,2 @@
+CRTBNDRPG PGM(NSM/WOPLAN) SRCSTMF('/nsm/apps/scheduling/QRPGLESRC/WOPLAN.rpgle')
+RUNSQLSTM SRCSTMF('/nsm/apps/scheduling/QSQLSRC/workorder_schema.sqlrpgle')

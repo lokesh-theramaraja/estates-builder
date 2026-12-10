@@ -1,0 +1,8 @@
+Positive: Active BRG-100 inventory can be issued while lot status is AVAILABLE.
+Negative: Shipment is rejected for a rejected or held lot.
+Negative: Inventory issue is rejected when requested quantity exceeds available quantity.
+Boundary: Work-order quantity must be greater than zero.
+Boundary: Scrap and good quantities cannot be negative.
+Boundary: Shipped quantity must be greater than zero.
+State transition: PLANNED -> RELEASED -> IN_PROCESS -> COMPLETE -> CLOSED.
+State transition: PENDING -> ACCEPTED or REJECTED.

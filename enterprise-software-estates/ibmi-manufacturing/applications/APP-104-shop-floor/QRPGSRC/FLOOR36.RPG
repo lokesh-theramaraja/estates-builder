@@ -1,0 +1,12 @@
+FWOOPER  UF   E           K DISK
+C           *ENTRY    PLIST
+C                     PARM           WOID   12
+C                     PARM           GOODQ  92
+C                     PARM           SCRAPQ 92
+C           WOID      CHAINWOOPER
+C           *IN99     IFEQ *ON
+C                     MOVE *ZEROS GOODQ
+C                     ELSE
+C                     ADD  GOODQ    GOODQ
+C                     ENDIF
+C                     SETON                                        LR

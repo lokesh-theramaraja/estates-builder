@@ -1,0 +1,5 @@
+$PBExportHeader$dw_appointments.srd
+release 12.5;
+datawindow(units=0 timer_interval=0)
+table(column=(type=char(12) update=yes name=appointment_id))
+table(column=(type=datetime update=yes name=appointment_ts))

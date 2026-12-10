@@ -1,0 +1,5 @@
+insert_job: GL_RECON job_type: c owner: banking_ops@host
+command: /opt/meridian/bin/reconcile_gl.sh
+condition: success(EOD_CLOSE_BOX)
+std_out_file: /var/log/meridian/gl_recon.out
+std_err_file: /var/log/meridian/gl_recon.err

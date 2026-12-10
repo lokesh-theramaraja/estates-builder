@@ -1,0 +1,2 @@
+CRTBNDRPG PGM(NSM/WOFLOOR) SRCSTMF('/nsm/apps/shop-floor/QRPGLESRC/WOFLOOR.rpgle')
+RUNSQLSTM SRCSTMF('/nsm/apps/shop-floor/QSQLSRC/shopfloor_schema.sqlrpgle')

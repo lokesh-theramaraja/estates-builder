@@ -1,0 +1,2 @@
+CRTBNDRPG PGM(NSM/SHIPMENT) SRCSTMF('/nsm/apps/shipping/QRPGLESRC/SHIPMENT.rpgle')
+RUNSQLSTM SRCSTMF('/nsm/apps/shipping/QSQLSRC/shipping_schema.sqlrpgle')

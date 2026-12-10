@@ -1,0 +1,2 @@
+CRTBNDRPG PGM(NSM/INVTRAN) SRCSTMF('/nsm/apps/inventory/QRPGLESRC/INVTRAN.rpgle')
+RUNSQLSTM SRCSTMF('/nsm/apps/inventory/QSQLSRC/inventory_schema.sqlrpgle')

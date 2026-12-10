@@ -1,0 +1,2 @@
+CRTBNDRPG PGM(NSM/ITMMAINT) SRCSTMF('/nsm/apps/item-master/QRPGLESRC/ITMMAINT.rpgle')
+RUNSQLSTM SRCSTMF('/nsm/apps/item-master/QSQLSRC/item_schema.sqlrpgle')

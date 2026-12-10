@@ -1,0 +1,21 @@
+flowchart LR
+  ITEM[APP-101 Item Master]
+  INV[APP-102 Inventory Control]
+  PLAN[APP-103 Production Scheduling]
+  FLOOR[APP-104 Shop Floor]
+  QA[APP-105 Quality Inspection]
+  SHIP[APP-106 Shipping]
+  DB[(DB2 for i)]
+
+  ITEM --> DB
+  INV --> DB
+  PLAN --> DB
+  FLOOR --> DB
+  QA --> DB
+  SHIP --> DB
+  PLAN -->|item and revision| ITEM
+  FLOOR -->|issue and reserve| INV
+  QA -->|operation completion| FLOOR
+  QA -->|quality hold| INV
+  SHIP -->|availability and hold| INV
+  SHIP -->|lot disposition| QA

@@ -1,0 +1,9 @@
+FINVLOT  IF   E           K DISK
+C           *ENTRY    PLIST
+C                     PARM           ITMID 20
+C                     PARM           TRNQTY 113
+C           ITMID     CHAININVLOT
+C           *IN99     IFEQ *ON
+C                     MOVE *BLANKS LOTSTA
+C                     ENDIF
+C                     SETON                                        LR

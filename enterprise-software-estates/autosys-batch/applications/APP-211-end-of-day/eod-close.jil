@@ -1,0 +1,6 @@
+/* End-of-day close box */
+insert_job: EOD_CLOSE_BOX job_type: b owner: banking_ops@host
+days_of_week: all
+start_mins: 0
+alarm_if_fail: 1
+job_terminator: 1

@@ -1,0 +1,2 @@
+CRTBNDRPG PGM(NSM/QAINSP) SRCSTMF('/nsm/apps/quality/QRPGLESRC/QAINSP.rpgle')
+RUNSQLSTM SRCSTMF('/nsm/apps/quality/QSQLSRC/quality_schema.sqlrpgle')
