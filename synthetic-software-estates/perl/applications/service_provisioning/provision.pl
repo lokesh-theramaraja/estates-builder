@@ -1,9 +1,8 @@
 use strict;
 use warnings;
+use FindBin;
+use lib $FindBin::Bin;
+use Provisioning;
 
-sub provision {
-    my ($service_id, $device_id) = @_;
-    die "service and device required\n" unless $service_id && $device_id;
-    return "PROVISIONED";
-}
-print provision('SVC-100', 'DEV-100'), "\n";
+my $result = Relay::Provisioning::provision('SVC-100', 'DEV-100');
+print "$result->{status}: $result->{service_id} on $result->{device_id}\n";
