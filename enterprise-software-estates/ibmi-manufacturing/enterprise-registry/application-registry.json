@@ -1,8 +1,0 @@
-[
-  {"id":"APP-101","name":"Item Master","vertical":"Engineering","owner":"Product Engineering","technology":["RPGLE","SQLRPGLE","DB2 for i"],"architecture":"Legacy 5250 layered program","deployment":"IBMi *PGM and *SRVPGM"},
-  {"id":"APP-102","name":"Inventory Control","vertical":"Supply Chain","owner":"Warehouse Operations","technology":["RPGLE","RPG/36","SQLRPGLE","DB2 for i"],"architecture":"Layered inventory transaction system","deployment":"IBMi job and 5250 application"},
-  {"id":"APP-103","name":"Production Scheduling","vertical":"Plant Operations","owner":"Manufacturing Planning","technology":["RPGLE","SQLRPGLE","DB2 for i"],"architecture":"Planning module with SQL batch jobs","deployment":"IBMi batch and interactive objects"},
-  {"id":"APP-104","name":"Shop Floor Execution","vertical":"Plant Operations","owner":"Plant Operations","technology":["RPGLE","RPG/36","SQLRPGLE","DB2 for i"],"architecture":"Transaction-oriented shop-floor system","deployment":"IBMi 5250 and data queue"},
-  {"id":"APP-105","name":"Quality Inspection","vertical":"Quality","owner":"Quality Assurance","technology":["RPGLE","SQLRPGLE","DB2 for i"],"architecture":"Workflow-oriented inspection module","deployment":"IBMi interactive and batch objects"},
-  {"id":"APP-106","name":"Shipping and Logistics","vertical":"Supply Chain","owner":"Logistics","technology":["RPGLE","SQLRPGLE","DB2 for i"],"architecture":"Shipment transaction system","deployment":"IBMi 5250 and carrier interface"}
-]
