@@ -1,0 +1,24 @@
+[
+  {
+    "id": "APP-001",
+    "name": "Customer Account Platform",
+    "vertical": "Retail Banking",
+    "owner": "Retail Banking Technology",
+    "technology": ["Java", "Apache Struts 2", "JSP", "PostgreSQL"],
+    "architecture": "Layered monolith",
+    "deployment": "Legacy application server WAR",
+    "database": "PostgreSQL",
+    "apis": ["/api/customers", "/api/accounts"]
+  },
+  {
+    "id": "APP-002",
+    "name": "Loan Origination Platform",
+    "vertical": "Commercial Lending",
+    "owner": "Lending Technology",
+    "technology": ["Java", "Apache Struts 2", "JSP", "PostgreSQL"],
+    "architecture": "Workflow-oriented layered monolith",
+    "deployment": "Legacy application server WAR",
+    "database": "PostgreSQL",
+    "apis": ["/api/loan-applications", "/api/loan-applications/{id}/decision"]
+  }
+]

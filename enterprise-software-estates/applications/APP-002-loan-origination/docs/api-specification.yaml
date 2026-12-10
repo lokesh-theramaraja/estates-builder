@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: Meridian Loan Origination API
+  version: 1.0.0
+paths:
+  /api/loan-applications.action:
+    post:
+      summary: Create and submit a draft loan application
+      responses:
+        "200":
+          description: Application created
+        "400":
+          description: Invalid amount, term, or customer
+        "503":
+          description: Customer service unavailable
+  /api/loan-applications/{id}/decision:
+    post:
+      summary: Approve or decline an application under review
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Decision recorded
+        "409":
+          description: Invalid state transition

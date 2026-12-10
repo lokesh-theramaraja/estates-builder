@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN" "https://struts.apache.org/dtds/struts-2.5.dtd">
+<struts>
+  <constant name="struts.devMode" value="false"/>
+  <constant name="struts.action.extension" value="action"/>
+  <package name="customer-accounts" extends="json-default" namespace="/api">
+    <action name="customers" class="com.meridian.accounts.action.CustomerAction">
+      <result type="json"><param name="root">response</param></result>
+    </action>
+  </package>
+</struts>

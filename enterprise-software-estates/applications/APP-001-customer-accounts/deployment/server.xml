@@ -1,0 +1,5 @@
+<!-- Legacy Tomcat deployment note:
+     Deploy customer-account-platform.war below $CATALINA_BASE/webapps.
+     Configure the PostgreSQL JDBC pool as java:comp/env/jdbc/MeridianAccounts.
+     Keep database credentials in the application server secret store, never in WAR files.
+-->

@@ -1,0 +1,5 @@
+<!-- Legacy Tomcat deployment note:
+     Deploy loan-origination-platform.war below $CATALINA_BASE/webapps.
+     Configure the PostgreSQL JDBC pool as java:comp/env/jdbc/MeridianLoans.
+     Set meridian.customer.base-url to the deployed Customer Account Platform URL.
+-->
