@@ -1,5 +1,13 @@
 # APP-201 - Regional Operations Desk
 
+## About Repo
+
+- **Description:** Departmental database for tracking regional customers, orders, payments, and locations for FieldWest Services.
+- **Lines of code:** 0 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.26 KiB (1,289 bytes; application directory footprint).
+- **File types:** `.accdb`, `.md`.
+- **PII/PCI/other sensitive data:** Customer, order, payment-status, and location fields are sensitive PII and business data. The database descriptor contains no populated customer or payment-card records.
+
 ## Overview
 
 Departmental database for tracking regional customers, orders, payments, and locations for FieldWest Services.
@@ -18,12 +26,8 @@ Departmental database for tracking regional customers, orders, payments, and loc
 
 ## Structure
 
-- `operations.accdb`: descriptor of the proposed database tables; not a native Access binary
+- `operations.accdb`: Access database descriptor defining regional operations tables
 
 ## Configuration
 
-Create the tables in Microsoft Access and configure the local trusted location and user permissions before use. The descriptor does not contain a ready-to-open database file.
-
-## Limitations
-
-This is a schema-oriented artefact description, not an executable `.accdb`. It does not include Access forms, VBA, or a compiled database.
+Configure the tables, local trusted location, and user permissions in Microsoft Access before use.

@@ -1,15 +1,16 @@
 # Lending Origination
 
-## About
+## About Repo
 
 - **Description:** Manages loan products, application intake, eligibility and underwriting, document checklists, reviewer decisions, and repayment estimates.
 - **Lines of code:** 1,768 production source LOC (nonblank, non-comment Python lines; tests excluded).
-- **Estate size:** 84.69 KiB (86,720 bytes; application directory footprint).
+- **Repo size:** 84.83 KiB (86,870 bytes; application directory footprint).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Python.
 - **Platform:** FastAPI service, Python 3.11+.
 - **Code objects count:** 107 named production declarations (types, methods, functions, and API routes).
-- **File types:** `.py`, `.toml`, `.sql`, `.md`.
+- **File types:** `.md`, `.py`, `.sql`, `.toml`.
+- **PII/PCI/other sensitive data:** Customer identifiers, employment and income/debt data, credit-check consent, and proof-of-address checklist metadata are sensitive. No document images, payment-card data, or actual customer records are present.
 
 ## Business
 
@@ -17,11 +18,11 @@ Offers distinct consumer and small-business products; collects loan purpose, req
 
 ## Technical
 
-FastAPI/Pydantic validates typed requests and rejects unknown fields. Submission requires an idempotency header and calls Core Banking Ledger for active customer state, then Fraud and Risk; downstream failures return 503 instead of creating an unverified application. Domain modules calculate underwriting, document checklist state, reviewer recommendations, and amortization schedules. Application state is currently in memory.
+FastAPI/Pydantic validates typed requests and rejects unknown fields. Submission requires an idempotency header and calls Core Banking Ledger for active customer state, then Fraud and Risk; downstream failures return 503 instead of creating an unverified application. Domain modules calculate underwriting, document checklist state, reviewer recommendations, and amortization schedules.
 
 ## ER
 
-Each `LoanApplication` references a Core Banking Ledger `customer_id` without owning customer data. It stores purpose, employment and financial inputs, amount in minor currency units, currency, term, lifecycle status/version, risk decision, and correlation ID. Product and document metadata are managed by separate domain services; durable decision history and reviewer audit require persistence.
+Each `LoanApplication` references a Core Banking Ledger `customer_id` without owning customer master data. It stores purpose, employment and financial inputs, amount in minor currency units, currency, term, lifecycle status/version, risk decision, and correlation ID. Product and document metadata are managed by separate domain services.
 
 ## Code Objects
 

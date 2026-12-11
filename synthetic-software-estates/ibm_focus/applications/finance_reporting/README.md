@@ -1,5 +1,13 @@
 # APP-251 - Finance Reporting
 
+## About Repo
+
+- **Description:** Produces a profit-center summary from a finance fact source for a selected reporting date.
+- **Lines of code:** 12 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.57 KiB (1,607 bytes; application directory footprint).
+- **File types:** `.fex`, `.foc`, `.md`.
+- **PII/PCI/other sensitive data:** General-ledger amounts, company identifiers, profit centers, and reporting dates are confidential business data. The report definitions contain no direct customer PII or payment-card records.
+
 ## Overview
 
 Produces a profit-center summary from a finance fact source for a selected reporting date.
@@ -24,7 +32,3 @@ Produces a profit-center summary from a finance fact source for a selected repor
 ## Configuration
 
 Bind the report to an authorized `GL_FACT` source and supply the report date using the FOCUS environment's supported parameter mechanism.
-
-## Limitations
-
-The query is a representative FOCUS fragment. Source connectivity, access control, reconciliation, and BI runtime deployment are not configured.

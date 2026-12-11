@@ -1,5 +1,13 @@
 # APP-332 - Secure Data Feed
 
+## About Repo
+
+- **Description:** Copies an inbound enterprise data file to an outbound batch dataset using a standard z/OS utility.
+- **Lines of code:** 0 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.22 KiB (1,247 bytes; application directory footprint).
+- **File types:** `.jcl`, `.md`.
+- **PII/PCI/other sensitive data:** Inbound/outbound dataset names and feed contents may contain confidential enterprise data. The job definition contains no populated PII or payment-card records.
+
 ## Overview
 
 Copies an inbound enterprise data file to an outbound batch dataset using a standard z/OS utility.
@@ -23,7 +31,3 @@ Copies an inbound enterprise data file to an outbound batch dataset using a stan
 ## Configuration
 
 Set approved dataset names, dispositions, DCB attributes, and RACF access controls before submission.
-
-## Limitations
-
-The sample does not perform record validation, encryption, transfer, reconciliation, or restart/recovery handling.

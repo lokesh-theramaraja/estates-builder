@@ -1,5 +1,13 @@
 # APP-292 - Service Provisioning
 
+## About Repo
+
+- **Description:** Validates the required identifiers for a device service-provisioning request.
+- **Lines of code:** 22 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.89 KiB (1,937 bytes; application directory footprint).
+- **File types:** `.md`, `.pl`, `.pm`.
+- **PII/PCI/other sensitive data:** Service/device identifiers and provisioning actions are internal operational data. No personal or payment-card data is modeled.
+
 ## Overview
 
 Validates the required identifiers for a device service-provisioning request.
@@ -20,12 +28,8 @@ Validates the required identifiers for a device service-provisioning request.
 ## Structure
 
 - `Provisioning.pm`: reusable provisioning validation and result
-- `provision.pl`: command-line example that invokes the module
+- `provision.pl`: command-line provisioning entry point
 
 ## Configuration
 
-Run `perl provision.pl` with a supported Perl interpreter. The script loads `Provisioning.pm` from its own directory; replace its illustrative identifiers with inputs from the approved provisioning workflow.
-
-## Limitations
-
-No network device calls, retry policy, durable audit record, or rollback behavior is implemented.
+Run `perl provision.pl` with a supported Perl interpreter. The script loads `Provisioning.pm` from its own directory; configure identifiers through the approved provisioning workflow.

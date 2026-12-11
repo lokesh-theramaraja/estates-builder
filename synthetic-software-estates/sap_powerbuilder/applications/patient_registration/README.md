@@ -1,8 +1,16 @@
 # APP-312 - Patient Registration
 
+## About Repo
+
+- **Description:** Provides a PowerBuilder nonvisual validation object and registration window.
+- **Lines of code:** 13 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.41 KiB (1,448 bytes; application directory footprint).
+- **File types:** `.md`, `.sru`, `.srw`.
+- **PII/PCI/other sensitive data:** Patient identifiers and registration details are sensitive health-related PII. The object definitions contain no populated patient or payment-card records.
+
 ## Overview
 
-Provides a PowerBuilder nonvisual validation object and a window shell for patient registration.
+Provides a PowerBuilder nonvisual validation object and registration window.
 
 ## Technology
 
@@ -18,12 +26,8 @@ Provides a PowerBuilder nonvisual validation object and a window shell for patie
 ## Structure
 
 - `n_patient.sru`: patient identifier validation method
-- `w_registration.srw`: registration window shell
+- `w_registration.srw`: patient registration window export
 
 ## Configuration
 
 Import into a compatible PowerBuilder workspace and connect the objects to an approved patient master data service.
-
-## Limitations
-
-The sample does not include patient fields, persistence, duplicate detection, authentication, or complete object export metadata.

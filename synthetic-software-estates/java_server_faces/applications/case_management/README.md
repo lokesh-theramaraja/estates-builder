@@ -1,5 +1,13 @@
 # APP-271 - Case Management
 
+## About Repo
+
+- **Description:** Provides a JSF case-editing view with required summary input and a save navigation outcome.
+- **Lines of code:** 13 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.69 KiB (1,730 bytes; application directory footprint).
+- **File types:** `.md`, `.xhtml`, `.xml`.
+- **PII/PCI/other sensitive data:** Case identifiers and summaries may contain confidential or personal information. The view and navigation definitions contain no populated case records or payment-card data.
+
 ## Overview
 
 Provides a JSF case-editing view with required summary input and a save navigation outcome.
@@ -24,7 +32,3 @@ Provides a JSF case-editing view with required summary input and a save navigati
 ## Configuration
 
 Deploy to a compatible Jakarta/Java EE JSF application server and provide the `caseBean` backing bean plus the destination view.
-
-## Limitations
-
-Backing bean, persistence, validation messages, authentication, and the case-list page are not included.

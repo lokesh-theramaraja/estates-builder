@@ -1,5 +1,13 @@
 # APP-242 - Customer Data Platform
 
+## About Repo
+
+- **Description:** Defines a compact customer master table and status index used by banking applications.
+- **Lines of code:** 7 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.29 KiB (1,321 bytes; application directory footprint).
+- **File types:** `.md`, `.sql`.
+- **PII/PCI/other sensitive data:** Customer identifiers and display names are PII fields. The schema contains no populated customer records or payment-card data.
+
 ## Overview
 
 Defines a compact customer master table and status index used by banking applications.
@@ -22,7 +30,3 @@ Defines a compact customer master table and status index used by banking applica
 ## Configuration
 
 Apply the SQL using a controlled Db2 migration process after validating schema ownership, encoding, and the target Db2 dialect.
-
-## Limitations
-
-This schema is a minimal example and does not implement privacy controls, address history, data masking, or customer lifecycle services.

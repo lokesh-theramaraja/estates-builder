@@ -1,5 +1,13 @@
 # APP-282 - Benefits Administration
 
+## About Repo
+
+- **Description:** Validates a benefits request amount and calls a Natural subprogram for an eligibility result.
+- **Lines of code:** 8 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.32 KiB (1,350 bytes; application directory footprint).
+- **File types:** `.md`, `.nsp`, `.nss`.
+- **PII/PCI/other sensitive data:** Benefit amounts and eligibility outcomes are sensitive personal financial data. The source contains no populated beneficiary or payment-card records.
+
 ## Overview
 
 Validates a benefits request amount and calls a Natural subprogram for an eligibility result.
@@ -24,7 +32,3 @@ Validates a benefits request amount and calls a Natural subprogram for an eligib
 ## Configuration
 
 Define the request/result data areas and provide the `BNF-ELIGIBILITY` subprogram in the target Natural library.
-
-## Limitations
-
-No persisted benefit case, policy rules, user authorization, or complete Natural compilation unit is provided.

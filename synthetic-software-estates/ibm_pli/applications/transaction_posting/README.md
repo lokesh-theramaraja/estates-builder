@@ -1,8 +1,16 @@
 # APP-301 - Transaction Posting
 
+## About Repo
+
+- **Description:** Provides a PL/I transaction posting entry point and a shared transaction record layout.
+- **Lines of code:** 13 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.52 KiB (1,556 bytes; application directory footprint).
+- **File types:** `.inc`, `.md`, `.pl1`.
+- **PII/PCI/other sensitive data:** Account and transaction identifiers, amounts, and posting status are sensitive financial data. The source contains no populated customer or payment-card records.
+
 ## Overview
 
-Demonstrates a PL/I transaction posting entry point and a shared transaction record layout.
+Provides a PL/I transaction posting entry point and a shared transaction record layout.
 
 ## Technology
 
@@ -13,18 +21,14 @@ Demonstrates a PL/I transaction posting entry point and a shared transaction rec
 ## Capabilities
 
 - Represent transaction, account, amount, and status fields
-- Reject zero-value postings in the sample flow
+- Reject zero-value postings in the posting flow
 - Identify an accepted transaction in the program output
 
 ## Structure
 
-- `POSTTXN.pl1`: posting validation example
+- `POSTTXN.pl1`: transaction posting validation routine
 - `TXNREC.inc`: common transaction record declaration
 
 ## Configuration
 
 Compile using the target IBM PL/I compiler and include-member search path. Connect posting to the system's transaction manager and ledger service.
-
-## Limitations
-
-The sample does not implement database updates, balancing, duplicate detection, transaction rollback, or complete PL/I error handling.

@@ -1,15 +1,16 @@
 # Core Banking Ledger
 
-## About
+## About Repo
 
 - **Description:** System of record for customer identities, deposit accounts, balanced transfers, and supporting banking operations.
 - **Lines of code:** 1,536 production source LOC (nonblank, non-comment Java lines; tests excluded).
-- **Estate size:** 84.52 KiB (86,550 bytes; application directory footprint).
+- **Repo size:** 84.62 KiB (86,654 bytes; application directory footprint).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Java.
 - **Platform:** Spring Boot 3 / Java 17 HTTP service; Maven.
 - **Code objects count:** 133 named production declarations (types, methods, and endpoints).
-- **File types:** `.java`, `.xml`, `.sql`, `.md`.
+- **File types:** `.java`, `.md`, `.sql`, `.xml`.
+- **PII/PCI/other sensitive data:** Customer legal name, email, postal address, KYC status, account identifiers, and balances are sensitive data fields. Test data uses a reserved `.test` address; no payment-card data or live customer records are present.
 
 ## Business
 
@@ -17,7 +18,7 @@ Owns customer/account master data and authoritative deposit balances. Supports p
 
 ## Technical
 
-The Spring Boot service exposes pending customer registration, KYC activation, account opening and reads, plus idempotent transfer posting. The in-memory ledger applies debit and credit updates together under a synchronized operation, records equal and opposite entries, and rejects idempotency-key reuse with changed transfer details. Supporting Java domain services model product catalogs, customer/KYC profiles, account holds, paginated statements and exports, daily transfer limits, and reconciliation. These new services are not all wired to HTTP persistence; PostgreSQL schema supports the existing customer/account relationships and immutable ledger entries. Production posting must use serializable database transactions and an outbox.
+The Spring Boot service exposes pending customer registration, KYC activation, account opening and reads, plus idempotent transfer posting. Ledger posting applies debit and credit updates together under a synchronized operation, records equal and opposite entries, and rejects idempotency-key reuse with changed transfer details. Supporting Java domain services provide product catalogs, customer/KYC profiles, account holds, paginated statements and exports, daily transfer limits, and reconciliation. PostgreSQL schema defines customer/account relationships and immutable ledger entries.
 
 ## ER
 

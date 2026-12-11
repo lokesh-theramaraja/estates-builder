@@ -1,15 +1,16 @@
 # Identity and Access
 
-## About
+## About Repo
 
 - **Description:** Verifies short-lived access tokens and provides session, key-rotation, authorization, throttling, and audit building blocks for banking applications.
 - **Lines of code:** 1,269 production source LOC (nonblank, non-comment Go lines; tests excluded).
-- **Estate size:** 47.84 KiB (48,986 bytes; application directory footprint).
+- **Repo size:** 47.87 KiB (49,014 bytes; application directory footprint).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Go.
 - **Platform:** Go HTTP service; standard library only.
 - **Code objects count:** 82 named production declarations (types, methods, functions, and entrypoints).
-- **File types:** `.go`, `.mod`, `.md`.
+- **File types:** `.go`, `.md`, `.mod`.
+- **PII/PCI/other sensitive data:** Identity subjects, roles, refresh credentials, session identifiers, and HMAC signing-key material are sensitive. Test fixtures use non-production keys; no live credentials or payment-card data are present.
 
 ## Business
 
@@ -17,7 +18,7 @@ Provides a shared trust boundary for customer portal requests and service-to-ser
 
 ## Technical
 
-`Issue` and `Verify` use HMAC-SHA256 with constant-time signature comparison, a minimum 32-byte key, and bounded token expiry. Additional libraries model key rotation, refresh-session replay detection, role-based authorization, attempt throttling, and append-only audit events. The HTTP service still verifies tokens through its original single-key path; the additional facilities are domain libraries and require persistence and authenticated service integration before deployment. Token issuance must only run behind trusted identity proof.
+`Issue` and `Verify` use HMAC-SHA256 with constant-time signature comparison, a minimum 32-byte key, and bounded token expiry. Identity services provide key rotation, refresh-session replay detection, role-based authorization, attempt throttling, and append-only audit events. Token issuance is restricted to trusted identity workflows.
 
 ## ER
 
@@ -33,4 +34,4 @@ The service consumes an identity subject and role set and emits signed claims. `
 
 ## Enterprise Graph
 
-The deployment API gateway calls Identity and Access to verify portal tokens. The sample backend-to-backend calls use trusted internal service URLs. See the [organization graph](../../architecture/enterprise-graph.mmd).
+The deployment API gateway calls Identity and Access to verify portal tokens. Backend-to-backend calls use trusted internal service URLs. See the [organization graph](../../architecture/enterprise-graph.mmd).

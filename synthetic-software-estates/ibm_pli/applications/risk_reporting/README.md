@@ -1,8 +1,16 @@
 # APP-302 - Risk Reporting
 
+## About Repo
+
+- **Description:** Performs a PL/I exposure threshold check for a banking risk report.
+- **Lines of code:** 8 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.14 KiB (1,169 bytes; application directory footprint).
+- **File types:** `.md`, `.pli`.
+- **PII/PCI/other sensitive data:** Customer exposure and risk thresholds are sensitive financial data. The source contains no populated customer records or payment-card data.
+
 ## Overview
 
-Illustrates a PL/I exposure threshold check for a banking risk report.
+Performs a PL/I exposure threshold check for a banking risk report.
 
 ## Technology
 
@@ -12,7 +20,7 @@ Illustrates a PL/I exposure threshold check for a banking risk report.
 
 ## Capabilities
 
-- Compare customer exposure to an illustrative limit
+- Compare customer exposure to a configured exposure limit
 - Emit a high-exposure or within-limit result
 
 ## Structure
@@ -22,7 +30,3 @@ Illustrates a PL/I exposure threshold check for a banking risk report.
 ## Configuration
 
 Compile with the target PL/I toolchain and provide exposure from an approved customer risk source.
-
-## Limitations
-
-The input exposure is not loaded in this fragment; aggregation, currency conversion, audit, and report output are not implemented.

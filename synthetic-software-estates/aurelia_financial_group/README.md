@@ -6,14 +6,14 @@ Aurelia Financial Group is a fictional retail and small-business bank operating 
 
 | Application | Language and platform | Description | Estate footprint |
 |---|---|---|---:|
-| [Customer Web Portal](./applications/customer_web_portal/) | TypeScript / React, browser | Customer dashboards, account portfolio, transfers, loan applications, validation, and session notices. | 96.14 KiB |
-| [Identity and Access](./applications/identity_access/) | Go, HTTP service | Token verification and identity libraries for rotation, sessions, authorization, throttling, and audit. | 47.84 KiB |
-| [Core Banking Ledger](./applications/core_banking_ledger/) | Java, Spring Boot service | Owns customer/account records, balanced postings, statements, holds, reconciliation, and transfer-limit domain services. | 84.52 KiB |
-| [Payments and Transfers](./applications/payments_transfers/) | C# / ASP.NET Core service | Orchestrates risk-screened transfers with limit reservation, lifecycle tracking, beneficiary, and scheduled-transfer domain services. | 69.15 KiB |
-| [Lending Origination](./applications/lending_origination/) | Python / FastAPI service | Loan product catalog, eligibility and underwriting, document checklist, application lifecycle, offers, and repayment schedule. | 84.69 KiB |
-| [Fraud and Risk](./applications/fraud_risk/) | Rust / Axum service | Explainable risk decisions, versioned policies, velocity aggregates, decision audit, and review-case domain services. | 60.35 KiB |
+| [Customer Web Portal](./applications/customer_web_portal/) | TypeScript / React, browser | Customer dashboards, account portfolio, transfers, loan applications, validation, and session notices. | 96.18 KiB |
+| [Identity and Access](./applications/identity_access/) | Go, HTTP service | Token verification and identity libraries for rotation, sessions, authorization, throttling, and audit. | 47.87 KiB |
+| [Core Banking Ledger](./applications/core_banking_ledger/) | Java, Spring Boot service | Owns customer/account records, balanced postings, statements, holds, reconciliation, and transfer-limit domain services. | 84.62 KiB |
+| [Payments and Transfers](./applications/payments_transfers/) | C# / ASP.NET Core service | Orchestrates risk-screened transfers with limit reservation, lifecycle tracking, beneficiary, and scheduled-transfer domain services. | 68.96 KiB |
+| [Lending Origination](./applications/lending_origination/) | Python / FastAPI service | Loan product catalog, eligibility and underwriting, document checklist, application lifecycle, offers, and repayment schedule. | 84.83 KiB |
+| [Fraud and Risk](./applications/fraud_risk/) | Rust / Axum service | Explainable risk decisions, versioned policies, velocity aggregates, decision audit, and review-case domain services. | 60.51 KiB |
 
-Combined application directory footprint: **442.68 KiB (453,308 bytes)**. Per-application sizes count regular files under each app directory, including source, tests, configuration, lockfiles, and README; generated dependencies, caches, and build outputs are excluded. KiB uses 1,024 bytes.
+Combined application directory footprint: **442.97 KiB (453,605 bytes)**. Per-application sizes count regular files under each app directory, including source, tests, configuration, lockfiles, and README; generated dependencies, caches, and build outputs are excluded. KiB uses 1,024 bytes.
 
 ## Application Detail
 

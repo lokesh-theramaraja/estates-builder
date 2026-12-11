@@ -1,15 +1,16 @@
 # Customer Web Portal
 
-## About
+## About Repo
 
 - **Description:** Browser channel for account portfolios, domestic transfers, and loan applications, with accessible dashboard navigation and customer notices.
 - **Lines of code:** 1,136 production source LOC (nonblank, non-comment TypeScript lines; tests excluded).
-- **Estate size:** 96.14 KiB (98,447 bytes; application directory footprint).
+- **Repo size:** 96.18 KiB (98,484 bytes; application directory footprint).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** TypeScript.
 - **Platform:** React browser application.
 - **Code objects count:** 70 named production declarations (types, functions, components, and module-level callbacks).
-- **File types:** `.ts`, `.tsx`, `.html`, `.json`, `.md`.
+- **File types:** `.html`, `.json`, `.md`, `.ts`, `.tsx`.
+- **PII/PCI/other sensitive data:** Customer and account identifiers, balances, statement preferences, and loan/income data are sensitive fields handled by the channel. No actual customer records, payment-card data, or credentials are present.
 
 ## Business
 
@@ -36,7 +37,3 @@ Portal data is read from the Core Banking Ledger. It displays `customer_id`, `ac
 ## Enterprise Graph
 
 The deployment API gateway verifies the portal's session token through Identity and Access and routes account, payment, and lending requests. See the [organization graph](../../architecture/enterprise-graph.mmd).
-
-## Limitations
-
-The portal expects the authenticated channel to supply `window.aureliaSession` in memory. It does not implement an OIDC login flow; financial decisions and final validation remain server-side.

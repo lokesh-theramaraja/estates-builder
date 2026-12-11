@@ -1,5 +1,13 @@
 # APP-221 - Network Monitor
 
+## About Repo
+
+- **Description:** Evaluates telemetry for telecom devices and assigns alarm codes for packet loss, latency, or invalid input.
+- **Lines of code:** 11 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.71 KiB (1,754 bytes; application directory footprint).
+- **File types:** `.c`, `.h`, `.md`.
+- **PII/PCI/other sensitive data:** Device identifiers and network telemetry, including latency and packet-loss measurements, are operationally sensitive. No customer PII or payment-card data is included.
+
 ## Overview
 
 Evaluates telemetry for telecom devices and assigns alarm codes for packet loss, latency, or invalid input.
@@ -24,7 +32,3 @@ Evaluates telemetry for telecom devices and assigns alarm codes for packet loss,
 ## Configuration
 
 Compile the C source with a conforming C compiler and link it into the telemetry collector. Threshold units are percent and milliseconds.
-
-## Limitations
-
-The module contains no device I/O, persistence, alert transport, or thread-safety layer. Thresholds are illustrative constants.

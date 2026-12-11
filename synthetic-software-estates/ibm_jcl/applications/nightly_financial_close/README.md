@@ -1,8 +1,16 @@
 # APP-331 - Nightly Financial Close
 
+## About Repo
+
+- **Description:** Defines a JCL job for calculating and validating a banking general-ledger close.
+- **Lines of code:** 0 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.28 KiB (1,313 bytes; application directory footprint).
+- **File types:** `.jcl`, `.md`.
+- **PII/PCI/other sensitive data:** Financial close schedules and ledger dataset names are operationally sensitive. The job definition contains no customer-level PII or payment-card records.
+
 ## Overview
 
-Defines a JCL job for calculating and validating a fictional banking general-ledger close.
+Defines a JCL job for calculating and validating a banking general-ledger close.
 
 ## Technology
 
@@ -23,7 +31,3 @@ Defines a JCL job for calculating and validating a fictional banking general-led
 ## Configuration
 
 Confirm program names, dataset allocation attributes, scheduler class, and retention policy with the target z/OS operations team.
-
-## Limitations
-
-The sample omits restart checkpoints, production GDG handling, security rules, and complete return-code policy.

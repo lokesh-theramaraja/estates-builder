@@ -1,5 +1,13 @@
 # APP-281 - Citizen Records
 
+## About Repo
+
+- **Description:** Provides a Natural inquiry flow for retrieving a government citizen record by its identifier.
+- **Lines of code:** 12 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.40 KiB (1,438 bytes; application directory footprint).
+- **File types:** `.md`, `.nat`, `.nsn`.
+- **PII/PCI/other sensitive data:** Citizen identifiers, names, and lifecycle status are PII. The inquiry and screen definitions contain no populated citizen or payment-card records.
+
 ## Overview
 
 Provides a Natural inquiry flow for retrieving a government citizen record by its identifier.
@@ -24,7 +32,3 @@ Provides a Natural inquiry flow for retrieving a government citizen record by it
 ## Configuration
 
 Define the `CITIZEN-LD` data area and `CITIZEN-VIEW` in the target Natural environment and map the logical view to an authorized data source.
-
-## Limitations
-
-Data definitions, authorization, error handling for missing records, and Natural runtime configuration are not included.

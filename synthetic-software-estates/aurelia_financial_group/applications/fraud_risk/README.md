@@ -1,23 +1,24 @@
 # Fraud and Risk
 
-## About
+## About Repo
 
 - **Description:** Evaluates payment and lending risk, maintaining versioned policy, velocity, review-case, and decision-audit domain services.
 - **Lines of code:** 1,511 production source LOC (nonblank, non-comment Rust lines; tests excluded).
-- **Estate size:** 60.35 KiB (61,794 bytes; application directory footprint).
+- **Repo size:** 60.51 KiB (61,963 bytes; application directory footprint).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Rust.
 - **Platform:** Rust Axum HTTP service and reusable rule library.
 - **Code objects count:** 96 named production declarations (types, methods, functions, and HTTP handlers).
-- **File types:** `.rs`, `.toml`, `.sql`, `.md`.
+- **File types:** `.md`, `.rs`, `.sql`, `.toml`.
+- **PII/PCI/other sensitive data:** Assessment subject identifiers, transaction amounts, failed-attempt and velocity signals, and review outcomes are sensitive metadata. The service does not store payment-card data or customer identity documents.
 
 ## Business
 
-Applies configurable, versioned rules to identify transaction and lending risk, aggregate velocity observations, and open review cases. `APPROVE`, `REVIEW`, and `DECLINE` are recommendations; regulated policy governance and human review remain outside this sample.
+Applies configurable, versioned rules to identify transaction and lending risk, aggregate velocity observations, and open review cases. `APPROVE`, `REVIEW`, and `DECLINE` are recommendations consumed by downstream application workflows; manual review is tracked through the case-management service.
 
 ## Technical
 
-The Rust assessment function validates subject, positive amount, and uppercase three-character currency. The service combines policy evaluation, evidence, scores, risk bands, policy version, case-management state, and audit records. Axum exposes the expanded JSON response used by Payments and Lending. The sample service constructs in-memory stores; durable policy publication, access control, and production model governance remain separate deployment concerns.
+The Rust assessment function validates subject, positive amount, and uppercase three-character currency. The service combines policy evaluation, evidence, scores, risk bands, policy version, case-management state, and audit records. Axum exposes the JSON response used by Payments and Lending, with policy versions recorded alongside each decision.
 
 ## ER
 

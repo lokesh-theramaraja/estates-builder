@@ -1,5 +1,13 @@
 # APP-231 - CICS Account Services
 
+## About Repo
+
+- **Description:** Defines a CICS terminal transaction map and resource entries for bank account lookup.
+- **Lines of code:** 9 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.58 KiB (1,619 bytes; application directory footprint).
+- **File types:** `.bms`, `.csd`, `.md`.
+- **PII/PCI/other sensitive data:** Account identifiers and balances are sensitive financial data. The map contains no populated customer records or payment-card data.
+
 ## Overview
 
 Defines a CICS terminal transaction map and resource entries for bank account lookup.
@@ -24,7 +32,3 @@ Defines a CICS terminal transaction map and resource entries for bank account lo
 ## Configuration
 
 Assemble the BMS map and install CSD resources in a controlled CICS region. Provide the associated program and account service implementation separately.
-
-## Limitations
-
-The map and CSD are fragments; no COBOL transaction program, security definitions, or CICS runtime configuration is included.

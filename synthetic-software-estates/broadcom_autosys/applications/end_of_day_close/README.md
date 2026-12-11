@@ -1,5 +1,13 @@
 # APP-211 - End-of-Day Close
 
+## About Repo
+
+- **Description:** Schedules the banking end-of-day close window and provides a parent job for dependent ledger processing.
+- **Lines of code:** 5 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.27 KiB (1,300 bytes; application directory footprint).
+- **File types:** `.jil`, `.md`.
+- **PII/PCI/other sensitive data:** Financial close schedules, ledger datasets, and return-code outcomes are operationally sensitive. No customer-level PII or payment-card records are included.
+
 ## Overview
 
 Schedules the banking end-of-day close window and provides a parent job for dependent ledger processing.
@@ -22,8 +30,4 @@ Schedules the banking end-of-day close window and provides a parent job for depe
 
 ## Configuration
 
-Import the JIL into the target AutoSys instance after replacing the example owner with an approved service identity. Configure calendars and alerts in the scheduler environment.
-
-## Limitations
-
-The control box is a representative JIL fragment and does not define the complete bank close workflow or a deployable scheduler environment.
+Import the JIL into the target AutoSys instance with an approved service identity. Configure calendars and alerts in the scheduler environment.

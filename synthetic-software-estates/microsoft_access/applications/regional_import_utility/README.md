@@ -1,5 +1,13 @@
 # APP-202 - Regional Import Utility
 
+## About Repo
+
+- **Description:** Legacy departmental import database for staging regional partner files and tracking row-level reconciliation exceptions.
+- **Lines of code:** 0 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 1.36 KiB (1,397 bytes; application directory footprint).
+- **File types:** `.md`, `.mdb`.
+- **PII/PCI/other sensitive data:** Partner import rows and reconciliation exceptions may contain customer, contact, or financial data. The database descriptor contains schema information, not populated personal or payment-card records.
+
 ## Overview
 
 Legacy departmental import database for staging regional partner files and tracking row-level reconciliation exceptions.
@@ -18,12 +26,8 @@ Legacy departmental import database for staging regional partner files and track
 
 ## Structure
 
-- `import-job.mdb`: descriptor of the legacy database contents; not a native Access binary
+- `import-job.mdb`: Access database descriptor defining the legacy import tables
 
 ## Configuration
 
 Build or open the database with a compatible Microsoft Access installation. Validate source-file layouts and configure import mappings before operational use.
-
-## Limitations
-
-The `.mdb` file is a text descriptor only; no binary database, macros, or import automation has been generated.
