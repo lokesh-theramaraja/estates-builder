@@ -2,6 +2,7 @@
 
 | Platform folder | Size | Applications | Primary domain | Folder |
 |---|---:|---:|---|---|
+| aurelia_financial_group | Medium | 6 | Fictional holistic banking ecosystem | [`aurelia_financial_group/`](./aurelia_financial_group/) |
 | apache_struts | Small | 2 | Banking | [`apache_struts/`](./apache_struts/) |
 | ibm_i_rpg | Medium | 6 | IBM i manufacturing | [`ibm_i_rpg/`](./ibm_i_rpg/) |
 | microsoft_access | Small | 2 | Small business departmental data | [`microsoft_access/`](./microsoft_access/) |

@@ -8,6 +8,7 @@ All organisations, records, identifiers, and sample data are fictional. Source a
 
 | Estate | Applications | Domain | Folder |
 |---|---:|---|---|
+| Aurelia Financial Group | 6 | Banking ecosystem | [`aurelia_financial_group/`](./aurelia_financial_group/) |
 | Apache Struts | 2 | Banking | [`apache_struts/`](./apache_struts/) |
 | IBM i RPG | 6 | AS/400 manufacturing | [`ibm_i_rpg/`](./ibm_i_rpg/) |
 | Microsoft Access | 2 | Small-business departmental databases | [`microsoft_access/`](./microsoft_access/) |

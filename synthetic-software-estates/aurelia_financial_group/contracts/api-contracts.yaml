@@ -1,0 +1,199 @@
+openapi: 3.0.3
+info:
+  title: Aurelia Financial Group Internal API Contracts
+  version: 1.0.0
+servers:
+  - url: https://api.example.test
+security:
+  - bearerAuth: []
+paths:
+  /internal/v1/tokens/verify:
+    post:
+      operationId: verifyAccessToken
+      responses:
+        "200": { description: Verified subject and roles }
+        "401": { description: Invalid or expired token }
+  /v1/customers/{customerId}:
+    get:
+      operationId: getCustomerStatus
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Customer status }
+        "404": { description: Customer not found }
+  /internal/v1/customers:
+    post:
+      operationId: registerPendingCustomer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, legalName]
+              properties:
+                customerId: { type: string, format: uuid }
+                legalName: { type: string, minLength: 1, maxLength: 160 }
+      responses:
+        "201": { description: Pending customer created }
+  /internal/v1/customers/{customerId}/activate:
+    post:
+      operationId: activateKycApprovedCustomer
+      responses:
+        "200": { description: Customer activated after KYC checks }
+  /internal/v1/accounts:
+    post:
+      operationId: openDepositAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accountId, customerId, currency, openingBalanceMinor]
+              properties:
+                accountId: { type: string, format: uuid }
+                customerId: { type: string, format: uuid }
+                currency: { type: string, enum: [USD, EUR, GBP] }
+                openingBalanceMinor: { type: integer, format: int64, minimum: 0 }
+      responses:
+        "201": { description: Deposit account opened }
+  /v1/accounts/{accountId}:
+    get:
+      operationId: getAccount
+      parameters:
+        - in: path
+          name: accountId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Account summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "404": { description: Account not found }
+  /v1/accounts:
+    get:
+      operationId: listCustomerAccounts
+      parameters:
+        - in: query
+          name: customerId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Customer deposit accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Account" }
+  /v1/payments:
+    post:
+      operationId: createPayment
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 80, pattern: "^[A-Za-z0-9._:-]+$" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, sourceAccountId, destinationAccountId, amountMinor, currency, correlationId]
+              properties:
+                customerId: { type: string, format: uuid }
+                sourceAccountId: { type: string, format: uuid }
+                destinationAccountId: { type: string, format: uuid }
+                amountMinor: { type: integer, format: int64, minimum: 1, description: "Integer amount in the currency's minor unit" }
+                currency: { type: string, enum: [USD, EUR, GBP] }
+                correlationId: { type: string, minLength: 8, maxLength: 80 }
+      responses:
+        "200": { description: Payment posted }
+        "409": { description: Idempotency conflict or rejected risk decision }
+  /v1/loan-applications:
+    post:
+      operationId: submitLoanApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, requestedAmountMinor, currency, termMonths, correlationId]
+              properties:
+                customerId: { type: string, format: uuid }
+                requestedAmountMinor: { type: integer, format: int64, minimum: 100000, maximum: 50000000 }
+                termMonths: { type: integer, minimum: 6, maximum: 360 }
+                currency: { type: string, enum: [USD, EUR, GBP] }
+                correlationId: { type: string, minLength: 8, maxLength: 80 }
+      responses:
+        "201": { description: Application submitted }
+        "422": { description: Validation or policy failure }
+  /internal/v1/risk-assessments:
+    post:
+      operationId: assessRisk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subjectType, subjectId, amountMinor, currency, correlationId]
+              properties:
+                subjectType: { type: string, enum: [PAYMENT, LOAN] }
+                subjectId: { type: string, minLength: 1 }
+                amountMinor: { type: integer, format: int64, minimum: 1 }
+                currency: { type: string, pattern: "^[A-Z]{3}$" }
+                correlationId: { type: string, minLength: 8, maxLength: 80 }
+                accountAgeDays: { type: integer, minimum: 0 }
+                recentFailedAttempts: { type: integer, minimum: 0, maximum: 255 }
+      responses:
+        "200": { description: Explainable risk decision }
+  /internal/v1/ledger/postings:
+    post:
+      operationId: postBalancedLedgerTransaction
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 80, pattern: "^[A-Za-z0-9._:-]+$" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [transactionId, customerId, debitAccountId, creditAccountId, amountMinor, currency]
+              properties:
+                transactionId: { type: string, format: uuid }
+                customerId: { type: string, format: uuid }
+                debitAccountId: { type: string, format: uuid }
+                creditAccountId: { type: string, format: uuid }
+                amountMinor: { type: integer, format: int64, minimum: 1 }
+                currency: { type: string, pattern: "^[A-Z]{3}$" }
+      responses:
+        "201": { description: Balanced transaction posted }
+        "409": { description: Insufficient funds or idempotency conflict }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Account:
+      type: object
+      required: [accountId, customerId, currency, availableBalanceMinor, status]
+      properties:
+        accountId: { type: string, format: uuid }
+        customerId: { type: string, format: uuid }
+        currency: { type: string, pattern: "^[A-Z]{3}$" }
+        availableBalanceMinor: { type: integer, format: int64 }
+        status: { type: string, enum: [OPEN, FROZEN, CLOSED] }

@@ -1,0 +1,24 @@
+flowchart LR
+  WEB[Customer Web Portal<br/>TypeScript / React]
+  IAM[Identity and Access<br/>Go]
+  CORE[Core Banking Ledger<br/>Java]
+  PAY[Payments and Transfers<br/>C#]
+  LEND[Lending Origination<br/>Python]
+  RISK[Fraud and Risk<br/>Rust]
+  GW[API Gateway]
+  IDP[Customer Identity Provider]
+  EV[(Business Events)]
+
+  IDP -->|establishes customer session| WEB
+  WEB -->|customer session token| GW
+  GW -->|verify caller| IAM
+  GW -->|portal account read| CORE
+  GW -->|portal transfer request| PAY
+  GW -->|portal loan request| LEND
+  PAY -->|risk decision| RISK
+  PAY -->|balanced posting| CORE
+  LEND -->|customer/account verification| CORE
+  LEND -->|application assessment| RISK
+  PAY -.->|planned event contracts| EV
+  LEND -.->|planned event contracts| EV
+  CORE -.->|planned event contracts| EV
