@@ -115,24 +115,44 @@ paths:
                 currency: { type: string, enum: [USD, EUR, GBP] }
                 correlationId: { type: string, minLength: 8, maxLength: 80 }
       responses:
-        "200": { description: Payment posted }
+        "200":
+          description: Payment posted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [paymentId, status, correlationId]
+                properties:
+                  paymentId: { type: string, format: uuid }
+                  status: { type: string, enum: [POSTED] }
+                  correlationId: { type: string }
         "409": { description: Idempotency conflict or rejected risk decision }
   /v1/loan-applications:
     post:
       operationId: submitLoanApplication
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 80, pattern: "^[A-Za-z0-9._:-]+$" }
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [customerId, requestedAmountMinor, currency, termMonths, correlationId]
+              required: [customerId, requestedAmountMinor, currency, termMonths, correlationId, purpose, annualIncomeMinor, employmentStatus, consentToCreditCheck]
               properties:
                 customerId: { type: string, format: uuid }
                 requestedAmountMinor: { type: integer, format: int64, minimum: 100000, maximum: 50000000 }
                 termMonths: { type: integer, minimum: 6, maximum: 360 }
                 currency: { type: string, enum: [USD, EUR, GBP] }
                 correlationId: { type: string, minLength: 8, maxLength: 80 }
+                purpose: { type: string, enum: [HOME_IMPROVEMENT, VEHICLE, DEBT_CONSOLIDATION, EDUCATION, SMALL_BUSINESS, OTHER] }
+                annualIncomeMinor: { type: integer, format: int64, minimum: 12, maximum: 10000000000 }
+                monthlyDebtMinor: { type: integer, format: int64, minimum: 0, maximum: 1000000000, default: 0 }
+                employmentStatus: { type: string, enum: [FULL_TIME, PART_TIME, SELF_EMPLOYED, RETIRED, OTHER] }
+                consentToCreditCheck: { type: boolean, enum: [true] }
       responses:
         "201": { description: Application submitted }
         "422": { description: Validation or policy failure }
@@ -155,7 +175,32 @@ paths:
                 accountAgeDays: { type: integer, minimum: 0 }
                 recentFailedAttempts: { type: integer, minimum: 0, maximum: 255 }
       responses:
-        "200": { description: Explainable risk decision }
+        "200":
+          description: Explainable risk decision with evaluation evidence
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [assessmentId, decision, reasonCode, reviewRequired, score, riskBand, policyVersion, evidence]
+                properties:
+                  assessmentId: { type: string, format: uuid }
+                  decision: { type: string, enum: [APPROVE, REVIEW, DECLINE] }
+                  reasonCode: { type: string }
+                  reviewRequired: { type: boolean }
+                  reviewCaseId: { type: string, format: uuid, nullable: true }
+                  score: { type: integer, minimum: 0, maximum: 100 }
+                  riskBand: { type: string, enum: [LOW, GUARDED, ELEVATED, SEVERE] }
+                  policyVersion: { type: string }
+                  evidence:
+                    type: array
+                    items:
+                      type: object
+                      required: [ruleCode, outcome, points, explanation]
+                      properties:
+                        ruleCode: { type: string }
+                        outcome: { type: string, enum: [PASS, REVIEW, DECLINE] }
+                        points: { type: integer, minimum: 0, maximum: 100 }
+                        explanation: { type: string }
   /internal/v1/ledger/postings:
     post:
       operationId: postBalancedLedgerTransaction

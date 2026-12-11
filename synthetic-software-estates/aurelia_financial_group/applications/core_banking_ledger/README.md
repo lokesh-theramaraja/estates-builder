@@ -2,12 +2,13 @@
 
 ## About
 
-- **Description:** System of record for customer identities, deposit accounts, and balanced monetary transfers.
-- **Lines of code:** 185 production source LOC (nonblank Java lines; tests excluded).
-- **Estate size:** Medium banking estate (6 applications).
+- **Description:** System of record for customer identities, deposit accounts, balanced transfers, and supporting banking operations.
+- **Lines of code:** 1,536 production source LOC (nonblank, non-comment Java lines; tests excluded).
+- **Estate size:** 84.52 KiB (86,550 bytes; application directory footprint).
+- **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Java.
 - **Platform:** Spring Boot 3 / Java 17 HTTP service; Maven.
-- **Code objects count:** 32 named production types and methods across the ledger service, Spring Boot entry point, and REST controller (tests excluded).
+- **Code objects count:** 133 named production declarations (types, methods, and endpoints).
 - **File types:** `.java`, `.xml`, `.sql`, `.md`.
 
 ## Business
@@ -16,7 +17,7 @@ Owns customer/account master data and authoritative deposit balances. Supports p
 
 ## Technical
 
-The Spring Boot service exposes pending customer registration, KYC activation, account opening and reads, plus idempotent transfer posting. The in-memory ledger applies debit and credit updates together under a synchronized operation, records equal and opposite entries, and rejects idempotency-key reuse with changed transfer details. PostgreSQL schema supports customer/account relationships and immutable ledger entries. Production posting must use serializable database transactions and an outbox.
+The Spring Boot service exposes pending customer registration, KYC activation, account opening and reads, plus idempotent transfer posting. The in-memory ledger applies debit and credit updates together under a synchronized operation, records equal and opposite entries, and rejects idempotency-key reuse with changed transfer details. Supporting Java domain services model product catalogs, customer/KYC profiles, account holds, paginated statements and exports, daily transfer limits, and reconciliation. These new services are not all wired to HTTP persistence; PostgreSQL schema supports the existing customer/account relationships and immutable ledger entries. Production posting must use serializable database transactions and an outbox.
 
 ## ER
 
@@ -25,11 +26,12 @@ The Spring Boot service exposes pending customer registration, KYC activation, a
 ## Code Objects
 
 - `LedgerService`: validates and posts balanced transfer pairs; offers idempotent retry behavior.
+- `AccountProductCatalog`, `CustomerProfileService`, `AccountHoldService`, `StatementService`, `TransferLimitService`, and `LedgerReconciliationService`: focused operational domain services.
 - `LedgerService.Account`: account identity, owner, currency, and balance value object.
 - `LedgerService.Posting`: immutable posting request/result.
 - `LedgerService.LedgerEntry`: immutable signed ledger line; each posting writes a balanced pair.
 - `LedgerApplication` and `LedgerController`: Spring Boot application and REST endpoints.
-- `LedgerServiceTest`: tests balanced posting, duplicate retry, and insufficient funds.
+- `LedgerServiceTest` and `BankingOperationsTest`: cover balanced posting, duplicate retry, insufficient funds, profile/product rules, holds, statements, transfer limits, and reconciliation.
 - `database/schema.sql`: customer, account, transaction, and entry constraints.
 
 ## Enterprise Graph

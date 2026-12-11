@@ -28,7 +28,7 @@ public sealed class RiskClient(HttpClient client)
 
 public sealed class LedgerClient(HttpClient client)
 {
-    public async Task ValidateTransferAsync(PaymentRequest payment, CancellationToken ct)
+    public async Task<AccountSnapshot> ValidateTransferAsync(PaymentRequest payment, CancellationToken ct)
     {
         var source = await ReadAccountAsync(payment.SourceAccountId, ct);
         var destination = await ReadAccountAsync(payment.DestinationAccountId, ct);
@@ -38,6 +38,7 @@ public sealed class LedgerClient(HttpClient client)
             throw new PaymentRejectedException("Both accounts must be open");
         if (source.Currency != payment.Currency || destination.Currency != payment.Currency)
             throw new PaymentRejectedException("Payment currency does not match both accounts");
+        return destination;
     }
 
     private async Task<AccountSnapshot> ReadAccountAsync(Guid accountId, CancellationToken ct)
@@ -64,14 +65,19 @@ public sealed class LedgerClient(HttpClient client)
     }
 }
 
-public sealed class PaymentService(RiskClient risk, LedgerClient ledger)
+public sealed class PaymentService(
+    RiskClient risk,
+    LedgerClient ledger,
+    PaymentLimitPolicy limits,
+    PaymentLifecycleRegistry lifecycle,
+    BeneficiaryDirectory beneficiaries)
 {
-    private readonly Dictionary<string, PaymentRequest> _requests = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, PaymentResult> _completed = new(StringComparer.Ordinal);
+    private readonly Dictionary<(Guid CustomerId, string Key), PaymentRequest> _requests = new();
+    private readonly Dictionary<(Guid CustomerId, string Key), PaymentResult> _completed = new();
 
     public async Task<PaymentResult> TransferAsync(string idempotencyKey, PaymentRequest request, CancellationToken ct)
     {
-        if (idempotencyKey.Length is < 8 or > 80 || idempotencyKey.Any(c =>
+        if (string.IsNullOrEmpty(idempotencyKey) || idempotencyKey.Length is < 8 or > 80 || idempotencyKey.Any(c =>
                 !char.IsAsciiLetterOrDigit(c) && c is not ('.' or '_' or ':' or '-')))
             throw new PaymentRejectedException("Idempotency key must be 8-80 letters, digits, or . _ : -");
         if (request is null) throw new PaymentRejectedException("Payment request is required");
@@ -81,35 +87,161 @@ public sealed class PaymentService(RiskClient risk, LedgerClient ledger)
             throw new PaymentRejectedException("Source and destination accounts must differ");
         if (request.AmountMinor <= 0 || request.AmountMinor > 10_000_000)
             throw new PaymentRejectedException("Payment amount is outside allowed limits");
-        if (request.Currency is not ("USD" or "EUR" or "GBP"))
+        if (!IsSupportedCurrency(request.Currency))
             throw new PaymentRejectedException("Supported currencies are USD, EUR, and GBP");
-        if (string.IsNullOrWhiteSpace(request.CorrelationId) || request.CorrelationId.Length is < 8 or > 80)
-            throw new PaymentRejectedException("Correlation identifier must be 8-80 characters");
+        if (string.IsNullOrWhiteSpace(request.CorrelationId) || request.CorrelationId.Length is < 8 or > 80
+            || request.CorrelationId.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not ('.' or '_' or ':' or '-')))
+            throw new PaymentRejectedException("Correlation identifier must be 8-80 letters, digits, or . _ : -");
 
+        var idempotencyScope = (request.CustomerId, idempotencyKey);
         lock (_requests)
         {
-            if (_requests.TryGetValue(idempotencyKey, out var original) && original != request)
+            if (_requests.TryGetValue(idempotencyScope, out var original) && original != request)
                 throw new PaymentRejectedException("Idempotency key reused for a different payment");
-            if (_completed.TryGetValue(idempotencyKey, out var completed)) return completed;
-            _requests[idempotencyKey] = request;
+            if (_completed.TryGetValue(idempotencyScope, out var completed)) return completed;
+            _requests[idempotencyScope] = request;
         }
 
-        await ledger.ValidateTransferAsync(request, ct);
-        var decision = await risk.AssessAsync(request, ct);
-        if (decision.Decision != "APPROVE")
-            throw new PaymentRejectedException($"Risk decision rejected payment ({decision.ReasonCode})");
+        var destination = await ledger.ValidateTransferAsync(request, ct);
+        var now = DateTimeOffset.UtcNow;
+        var isNewPayee = destination.CustomerId != request.CustomerId
+            && !beneficiaries.IsVerifiedDestination(
+                request.CustomerId,
+                destination.AccountId,
+                request.Currency,
+                now);
+        var paymentGuid = StablePaymentId(request.CustomerId, idempotencyKey);
+        var paymentId = paymentGuid.ToString();
+        var state = lifecycle.Create(paymentGuid, request, idempotencyKey, isNewPayee, now);
+        isNewPayee = state.IsNewPayee;
+        if (state.Status == PaymentStatus.Posted)
+            return ToResult(state);
+        if (state.Status is PaymentStatus.AwaitingReview or PaymentStatus.Declined or PaymentStatus.Failed or PaymentStatus.Returned)
+            throw new PaymentRejectedException($"Payment cannot proceed from lifecycle status {state.Status}");
 
-        var paymentId = StablePaymentId(idempotencyKey);
-        await ledger.PostAsync(new LedgerPosting(paymentId, request.CustomerId, request.SourceAccountId, request.DestinationAccountId,
-            request.AmountMinor, request.Currency), idempotencyKey, ct);
-        var result = new PaymentResult(paymentId, "POSTED", request.CorrelationId);
-        lock (_requests) _completed[idempotencyKey] = result;
+        if (state.Status == PaymentStatus.Received)
+            state = lifecycle.BeginScreening(paymentGuid, state.Version, now);
+        if (state.Status == PaymentStatus.Screening)
+        {
+            var decision = await risk.AssessAsync(request, ct);
+            state = lifecycle.RecordRiskDecision(
+                paymentGuid,
+                state.Version,
+                decision.Decision,
+                decision.ReasonCode,
+                DateTimeOffset.UtcNow);
+            if (state.Status != PaymentStatus.Posting)
+                throw new PaymentRejectedException($"Risk decision requires {state.Status} ({decision.ReasonCode})");
+        }
+
+        var limitDecision = limits.Reserve(new TransferLimitRequest(
+            request.CustomerId,
+            idempotencyKey,
+            request.AmountMinor,
+            request.Currency,
+            isNewPayee,
+            DateTimeOffset.UtcNow));
+        if (!limitDecision.Allowed)
+        {
+            state = lifecycle.MarkFailed(
+                paymentGuid,
+                state.Version,
+                limitDecision.ReasonCode,
+                reconciliationRequired: false,
+                now: DateTimeOffset.UtcNow);
+            throw new PaymentRejectedException($"Transfer is not eligible for posting ({limitDecision.ReasonCode})");
+        }
+        state = lifecycle.MarkLimitReserved(paymentGuid, state.Version, DateTimeOffset.UtcNow);
+        if (limitDecision.RequiresReview && !state.ManualReviewApproved)
+        {
+            state = lifecycle.MarkAwaitingReview(
+                paymentGuid,
+                state.Version,
+                limitDecision.ReasonCode,
+                DateTimeOffset.UtcNow);
+            throw new PaymentRejectedException($"Transfer requires manual review ({limitDecision.ReasonCode})");
+        }
+
+        try
+        {
+            await ledger.PostAsync(
+                new LedgerPosting(paymentId, request.CustomerId, request.SourceAccountId, request.DestinationAccountId,
+                    request.AmountMinor, request.Currency),
+                paymentId,
+                ct);
+        }
+        catch (PaymentRejectedException e)
+        {
+            state = lifecycle.MarkFailed(
+                paymentGuid,
+                state.Version,
+                "LEDGER_REJECTED",
+                reconciliationRequired: false,
+                now: DateTimeOffset.UtcNow);
+            limits.Reverse(request.CustomerId, idempotencyKey);
+            lifecycle.MarkLimitReversed(paymentGuid, state.Version, DateTimeOffset.UtcNow);
+            throw new PaymentRejectedException($"Ledger rejected payment ({e.Message})");
+        }
+        catch (HttpRequestException)
+        {
+            lifecycle.MarkFailed(
+                paymentGuid,
+                state.Version,
+                "LEDGER_OUTCOME_UNKNOWN",
+                reconciliationRequired: true,
+                now: DateTimeOffset.UtcNow);
+            throw;
+        }
+        catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+        {
+            lifecycle.MarkFailed(
+                paymentGuid,
+                state.Version,
+                "LEDGER_TIMEOUT",
+                reconciliationRequired: true,
+                now: DateTimeOffset.UtcNow);
+            throw;
+        }
+
+        state = lifecycle.MarkPosted(paymentGuid, state.Version, DateTimeOffset.UtcNow);
+        var result = ToResult(state);
+        lock (_requests) _completed[idempotencyScope] = result;
         return result;
     }
 
-    private static string StablePaymentId(string idempotencyKey)
+    public PaymentLifecycleEntry ResolveReview(
+        Guid customerId,
+        Guid paymentId,
+        long expectedVersion,
+        bool approved,
+        string reviewer,
+        string reasonCode)
     {
-        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(idempotencyKey));
-        return new Guid(hash.AsSpan(0, 16)).ToString();
+        var existing = lifecycle.Get(customerId, paymentId);
+        var updated = lifecycle.ResolveReview(
+            paymentId,
+            expectedVersion,
+            approved,
+            reviewer,
+            reasonCode,
+            DateTimeOffset.UtcNow);
+        if (!approved && existing.LimitReserved)
+        {
+            limits.Reverse(customerId, existing.IdempotencyKey);
+            updated = lifecycle.MarkLimitReversed(paymentId, updated.Version, DateTimeOffset.UtcNow);
+        }
+        return updated;
     }
+
+    private static Guid StablePaymentId(Guid customerId, string idempotencyKey)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes($"{customerId:N}:{idempotencyKey}"));
+        return new Guid(hash.AsSpan(0, 16));
+    }
+
+    private static PaymentResult ToResult(PaymentLifecycleEntry entry) =>
+        new(entry.PaymentId.ToString(), entry.Status.ToString().ToUpperInvariant(), entry.CorrelationId);
+
+    public static bool IsSupportedCurrency(string? currency) =>
+        currency is "USD" or "EUR" or "GBP";
 }

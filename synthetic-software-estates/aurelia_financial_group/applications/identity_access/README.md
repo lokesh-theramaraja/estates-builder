@@ -2,12 +2,13 @@
 
 ## About
 
-- **Description:** Verifies short-lived signed access tokens and provides a trusted token issuance library for internal banking applications.
-- **Lines of code:** 133 production source LOC (nonblank Go lines; tests excluded).
-- **Estate size:** Medium banking estate (6 applications).
+- **Description:** Verifies short-lived access tokens and provides session, key-rotation, authorization, throttling, and audit building blocks for banking applications.
+- **Lines of code:** 1,269 production source LOC (nonblank, non-comment Go lines; tests excluded).
+- **Estate size:** 47.84 KiB (48,986 bytes; application directory footprint).
+- **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Go.
 - **Platform:** Go HTTP service; standard library only.
-- **Code objects count:** 7 named production types and functions across the claims library and HTTP server.
+- **Code objects count:** 82 named production declarations (types, methods, functions, and entrypoints).
 - **File types:** `.go`, `.mod`, `.md`.
 
 ## Business
@@ -16,7 +17,7 @@ Provides a shared trust boundary for customer portal requests and service-to-ser
 
 ## Technical
 
-`Issue` and `Verify` use HMAC-SHA256 with constant-time signature comparison, a minimum 32-byte key, and a 15-minute expiry. The HTTP service verifies bearer tokens; issuing a token is a library operation and must only be invoked behind a trusted identity proof. Production deployment must provision keys through a secret manager, implement key rotation and revocation, and use an established OIDC provider for real identities.
+`Issue` and `Verify` use HMAC-SHA256 with constant-time signature comparison, a minimum 32-byte key, and bounded token expiry. Additional libraries model key rotation, refresh-session replay detection, role-based authorization, attempt throttling, and append-only audit events. The HTTP service still verifies tokens through its original single-key path; the additional facilities are domain libraries and require persistence and authenticated service integration before deployment. Token issuance must only run behind trusted identity proof.
 
 ## ER
 
@@ -25,6 +26,8 @@ The service consumes an identity subject and role set and emits signed claims. `
 ## Code Objects
 
 - `internal/identity/token.go`: `Claims`, `Issue`, and `Verify`.
+- `internal/identity/keyring.go`, `sessions.go`, `authorization.go`, `attempt_limiter.go`, and `audit.go`: signing-key lifecycle, refresh sessions, policy checks, throttling, and audit records.
+- `internal/identity/service.go`: orchestration of identity operations.
 - `server.go`: bearer-token verification endpoint and server startup.
 - `internal/identity/token_test.go`: issuance/verification, expiry, short-key, and unsupported-algorithm tests.
 

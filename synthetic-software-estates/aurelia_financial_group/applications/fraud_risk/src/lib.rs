@@ -1,6 +1,12 @@
+pub mod case_management;
+pub mod decision_audit;
+pub mod policy;
+pub mod risk_service;
+pub mod velocity;
+
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AssessmentRequest {
     pub subject_type: String,
@@ -20,6 +26,10 @@ pub struct AssessmentDecision {
     pub decision: String,
     pub reason_code: String,
     pub review_required: bool,
+    pub score: u16,
+    pub risk_band: policy::RiskBand,
+    pub policy_version: String,
+    pub evidence: Vec<policy::RuleEvidence>,
 }
 
 pub fn assess(request: &AssessmentRequest) -> Result<AssessmentDecision, &'static str> {
@@ -38,24 +48,15 @@ pub fn assess(request: &AssessmentRequest) -> Result<AssessmentDecision, &'stati
     if request.currency.len() != 3 || !request.currency.bytes().all(|b| b.is_ascii_uppercase()) {
         return Err("INVALID_CURRENCY");
     }
-    if request.recent_failed_attempts >= 5 {
-        return Ok(AssessmentDecision {
-            decision: "DECLINE".into(),
-            reason_code: "REPEATED_FAILED_ATTEMPTS".into(),
-            review_required: true,
-        });
-    }
-    if request.amount_minor > 2_000_000 && request.account_age_days < 30 {
-        return Ok(AssessmentDecision {
-            decision: "REVIEW".into(),
-            reason_code: "HIGH_VALUE_NEW_ACCOUNT".into(),
-            review_required: true,
-        });
-    }
+    let evaluation = policy::evaluate_with_default_policy(request);
     Ok(AssessmentDecision {
-        decision: "APPROVE".into(),
-        reason_code: "WITHIN_SAMPLE_RULES".into(),
-        review_required: false,
+        decision: evaluation.decision,
+        reason_code: evaluation.reason_code,
+        review_required: evaluation.review_required,
+        score: evaluation.score,
+        risk_band: evaluation.band,
+        policy_version: evaluation.policy_version,
+        evidence: evaluation.evidence,
     })
 }
 
@@ -82,7 +83,7 @@ mod tests {
 
     #[test]
     fn new_account_high_value_requires_review() {
-        let result = assess(&request(250_000, 5, 0)).unwrap();
+        let result = assess(&request(2_500_000, 5, 0)).unwrap();
         assert_eq!(result.decision, "REVIEW");
         assert!(result.review_required);
     }
@@ -97,5 +98,116 @@ mod tests {
         let mut input = request(4_500, 365, 0);
         input.subject_type = "OTHER".into();
         assert_eq!(assess(&input).unwrap_err(), "INVALID_SUBJECT_TYPE");
+    }
+
+    #[test]
+    fn policy_returns_explainable_review_and_decline_bands() {
+        let policy = policy::RiskPolicy::new(
+            "test-policy",
+            policy::PolicyThresholds::default(),
+        )
+        .unwrap();
+        let review = policy.evaluate(&request(2_500_000, 5, 0));
+        assert_eq!(review.decision, "REVIEW");
+        assert_eq!(review.band, policy::RiskBand::Elevated);
+        assert!(review.evidence.iter().any(|rule| rule.rule_code == "HIGH_VALUE_NEW_ACCOUNT"));
+
+        let decline = policy.evaluate(&request(5_000, 365, 5));
+        assert_eq!(decline.decision, "DECLINE");
+        assert!(decline.evidence.iter().any(|rule| rule.outcome == policy::RuleOutcome::Decline));
+    }
+
+    #[test]
+    fn velocity_aggregates_currency_amounts_and_expires_old_events() {
+        use std::time::{Duration, SystemTime};
+        let now = SystemTime::UNIX_EPOCH + Duration::from_secs(2_000_000);
+        let tracker = velocity::VelocityTracker::new(Duration::from_secs(86_400), 10).unwrap();
+        for (currency, amount, offset, kind) in [
+            ("USD", 4_500, 60, velocity::SignalKind::PaymentApproved),
+            ("EUR", 9_000, 30, velocity::SignalKind::PaymentApproved),
+            ("USD", 0, 10, velocity::SignalKind::AuthenticationFailed),
+        ] {
+            tracker.record(
+                velocity::VelocityEvent {
+                    subject_ref: "customer-77".into(),
+                    occurred_at: now - Duration::from_secs(offset),
+                    kind,
+                    amount_minor: amount,
+                    currency: currency.into(),
+                    country_code: "US".into(),
+                    device_ref: "device-a".into(),
+                    counterparty_ref: "payee-1".into(),
+                },
+                now,
+            ).unwrap();
+        }
+        let snapshot = tracker.snapshot("customer-77", "USD", now).unwrap();
+        assert_eq!(snapshot.currency, "USD");
+        assert_eq!(snapshot.amount_last_day_minor, 4_500);
+        assert_eq!(snapshot.failed_authentications_last_hour, 1);
+        assert_eq!(snapshot.distinct_countries_last_day, 1);
+        assert_eq!(tracker.prune(now + Duration::from_secs(86_400)).unwrap(), 1);
+    }
+
+    #[test]
+    fn review_case_requires_assignment_and_optimistic_version() {
+        use std::time::{Duration, SystemTime};
+        let now = SystemTime::UNIX_EPOCH + Duration::from_secs(2_000_000);
+        let cases = case_management::CaseManager::new(100).unwrap();
+        let created = cases.create_case(
+            "case-1001".into(),
+            "PAYMENT".into(),
+            "payment-2001".into(),
+            "corr-3001".into(),
+            vec!["HIGH_VALUE_NEW_ACCOUNT".into()],
+            now + Duration::from_secs(3_600),
+            now,
+        ).unwrap();
+        assert!(cases.begin_review("case-1001", "analyst-a", created.version, now).is_err());
+        let assigned = cases.assign(
+            "case-1001", "analyst-a", created.version, "queue-manager", now,
+        ).unwrap();
+        assert!(cases.assign(
+            "case-1001", "analyst-b", created.version, "queue-manager", now,
+        ).is_err());
+        let review = cases.begin_review(
+            "case-1001", "analyst-a", assigned.version, now,
+        ).unwrap();
+        let decided = cases.decide(
+            "case-1001",
+            "analyst-a",
+            review.version,
+            case_management::AnalystDecision::Approve,
+            "Evidence reviewed under the sample policy.",
+            now,
+        ).unwrap();
+        assert_eq!(decided.status, case_management::CaseStatus::Approved);
+        assert_eq!(cases.history("case-1001").unwrap().len(), 4);
+    }
+
+    #[test]
+    fn policy_registry_activates_and_retires_versions() {
+        use std::time::{Duration, SystemTime};
+        let now = SystemTime::UNIX_EPOCH + Duration::from_secs(2_000_000);
+        let registry = policy_registry::PolicyRegistry::new();
+        registry.register(
+            "v1".into(),
+            "Initial rules".into(),
+            "Initial policy version".into(),
+            policy::PolicyThresholds::default(),
+            now,
+        ).unwrap();
+        registry.register(
+            "v2".into(),
+            "Updated rules".into(),
+            "Updated policy version".into(),
+            policy::PolicyThresholds::default(),
+            now,
+        ).unwrap();
+        registry.activate("v1", now).unwrap();
+        registry.activate("v2", now + Duration::from_secs(1)).unwrap();
+        assert_eq!(registry.active().unwrap().metadata.version, "v2");
+        registry.retire("v2", now + Duration::from_secs(2)).unwrap();
+        assert!(registry.active().is_err());
     }
 }

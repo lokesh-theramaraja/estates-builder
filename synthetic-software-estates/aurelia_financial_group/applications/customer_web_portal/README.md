@@ -2,12 +2,13 @@
 
 ## About
 
-- **Description:** Browser channel for deposit account overview, transfers, and loan applications.
-- **Lines of code:** 101 production source LOC (nonblank TypeScript lines; tests excluded).
-- **Estate size:** Medium banking estate (6 applications).
+- **Description:** Browser channel for account portfolios, domestic transfers, and loan applications, with accessible dashboard navigation and customer notices.
+- **Lines of code:** 1,136 production source LOC (nonblank, non-comment TypeScript lines; tests excluded).
+- **Estate size:** 96.14 KiB (98,447 bytes; application directory footprint).
+- **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** TypeScript.
 - **Platform:** React browser application.
-- **Code objects count:** 7 named production declarations (account summary type, account API client, transfer API client, `Props`, `App`, currency formatter, and global session contract; bootstrap module is described separately).
+- **Code objects count:** 70 named production declarations (types, functions, components, and module-level callbacks).
 - **File types:** `.ts`, `.tsx`, `.html`, `.json`, `.md`.
 
 ## Business
@@ -16,7 +17,7 @@ Serves retail customers who need to view available balances, initiate domestic t
 
 ## Technical
 
-React renders the account summary and invokes same-origin API endpoints with a session access token. Transfer initiation requires a client-generated idempotency key and positive amount. The portal does not calculate authoritative balances or post ledger entries.
+React renders a multi-section account dashboard, account portfolio/cards, contextual notices, transfer initiation, and loan application intake. Form validation, currency/loan calculations, session handling, and API error states are separated into focused components and helpers. Transfer initiation uses a client-generated idempotency key. The portal does not calculate authoritative balances or post ledger entries.
 
 ## ER
 
@@ -24,8 +25,11 @@ Portal data is read from the Core Banking Ledger. It displays `customer_id`, `ac
 
 ## Code Objects
 
-- `src/api.ts`: account query and transfer API functions with explicit HTTP error reporting.
-- `src/App.tsx`: accessible account summary UI and loading/error lifecycle.
+- `src/api.ts`: account query, transfer, and loan application API functions with explicit HTTP error reporting.
+- `src/App.tsx`: accessible dashboard navigation, portfolio loading, notices, and service entry points.
+- `src/AccountPortfolio.tsx` and `src/AccountCard.tsx`: account collection and balance presentation.
+- `src/TransferForm.tsx` and `src/LoanApplicationForm.tsx`: customer-facing payment and lending workflows with input validation.
+- `src/domain.ts`: currency formatting and loan repayment calculations.
 - `src/main.tsx`: validates browser root and authenticated session before mounting.
 - `index.html`: browser document shell.
 
@@ -35,4 +39,4 @@ The deployment API gateway verifies the portal's session token through Identity 
 
 ## Limitations
 
-The portal expects the authenticated channel to supply `window.aureliaSession` in memory. The static sample does not implement an OIDC login flow, transfer form, or loan form; financial decisions remain server-side.
+The portal expects the authenticated channel to supply `window.aureliaSession` in memory. It does not implement an OIDC login flow; financial decisions and final validation remain server-side.

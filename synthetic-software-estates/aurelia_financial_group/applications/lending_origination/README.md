@@ -2,30 +2,32 @@
 
 ## About
 
-- **Description:** Captures retail and small-business loan applications and enforces eligibility inputs and underwriting lifecycle.
-- **Lines of code:** 100 production source LOC (nonblank Python lines; tests excluded).
-- **Estate size:** Medium banking estate (6 applications).
+- **Description:** Manages loan products, application intake, eligibility and underwriting, document checklists, reviewer decisions, and repayment estimates.
+- **Lines of code:** 1,768 production source LOC (nonblank, non-comment Python lines; tests excluded).
+- **Estate size:** 84.69 KiB (86,720 bytes; application directory footprint).
+- **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Python.
 - **Platform:** FastAPI service, Python 3.11+.
-- **Code objects count:** 10 named production types and functions (camel-case adapter, enum, request/response models, service with 3 methods, and 2 HTTP routes).
+- **Code objects count:** 107 named production declarations (types, methods, functions, and API routes).
 - **File types:** `.py`, `.toml`, `.sql`, `.md`.
 
 ## Business
 
-Collects loan amount in integer minor units, currency, term, and customer reference; eligible submissions enter underwriting. Existing customers must be active and risk policy must permit submission. Decisions remain distinct from the initial application intake.
+Offers distinct consumer and small-business products; collects loan purpose, requested amount, term, income/debt data, employment status, and credit-check consent; and tracks application review, document readiness, offers, and repayment estimates. Existing customers must be active and risk policy must permit submission.
 
 ## Technical
 
-FastAPI/Pydantic validates UUIDs, amount in integer minor units, supported currency (USD, EUR, or GBP), term, and correlation ID. `LendingService` owns application state. The submission route calls Core Banking Ledger for active customer state, then Fraud and Risk; downstream failures return 503 instead of creating an unverified application.
+FastAPI/Pydantic validates typed requests and rejects unknown fields. Submission requires an idempotency header and calls Core Banking Ledger for active customer state, then Fraud and Risk; downstream failures return 503 instead of creating an unverified application. Domain modules calculate underwriting, document checklist state, reviewer recommendations, and amortization schedules. Application state is currently in memory.
 
 ## ER
 
-Each `LoanApplication` references a Core Banking Ledger `customer_id` without owning customer data. It stores amount in minor currency units, currency, term, lifecycle status, and correlation ID. A production schema should include decision history and reviewer audit.
+Each `LoanApplication` references a Core Banking Ledger `customer_id` without owning customer data. It stores purpose, employment and financial inputs, amount in minor currency units, currency, term, lifecycle status/version, risk decision, and correlation ID. Product and document metadata are managed by separate domain services; durable decision history and reviewer audit require persistence.
 
 ## Code Objects
 
-- `app.py`: `LoanStatus`, request and response models, `LendingService`, Core/Risk HTTP integration, and FastAPI submission and lookup routes.
-- `test_app.py`: successful service submission, inactive customer rejection, and amount validation.
+- `app.py`: request/response models, Core/Risk HTTP integration, loan product and application routes, reviewer workflow, document checklist and repayment schedule APIs.
+- `application_workflow.py`, `underwriting.py`, `repayment_schedule.py`, `product_catalog.py`, `document_checklist.py`, and `lending_domain.py`: application state, affordability rules, loan calculations, product constraints, documents, and shared domain types.
+- `test_app.py`: request validation, domain workflows, underwriting decisions, and API behavior.
 - `database/schema.sql`: relational application schema and customer/time query index.
 
 ## Enterprise Graph

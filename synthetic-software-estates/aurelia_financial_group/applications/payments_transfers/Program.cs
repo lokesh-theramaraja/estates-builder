@@ -11,6 +11,15 @@ builder.Services.AddHttpClient<LedgerClient>(client =>
     client.BaseAddress = new Uri(builder.Configuration["LedgerServiceUrl"] ?? "http://localhost:8083");
     client.Timeout = TimeSpan.FromSeconds(5);
 });
+builder.Services.AddSingleton(new PaymentLimitPolicy(new TransferLimit(
+    PerTransferMinor: 10_000_000,
+    DailyAmountMinor: 25_000_000,
+    DailyTransferCount: 20,
+    NewPayeeAmountMinor: 2_500_000,
+    RequireReviewForNewPayee: true)));
+builder.Services.AddSingleton<PaymentLifecycleRegistry>();
+builder.Services.AddSingleton<BeneficiaryDirectory>();
+builder.Services.AddSingleton<ScheduledTransferService>();
 builder.Services.AddSingleton<PaymentService>();
 var app = builder.Build();
 

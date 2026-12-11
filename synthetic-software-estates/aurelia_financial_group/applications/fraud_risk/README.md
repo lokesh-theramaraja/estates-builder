@@ -2,33 +2,35 @@
 
 ## About
 
-- **Description:** Evaluates payment and lending risk inputs and returns a deterministic, explainable decision for downstream workflows.
-- **Lines of code:** 94 production source LOC (nonblank Rust lines; tests excluded).
-- **Estate size:** Medium banking estate (6 applications).
+- **Description:** Evaluates payment and lending risk, maintaining versioned policy, velocity, review-case, and decision-audit domain services.
+- **Lines of code:** 1,511 production source LOC (nonblank, non-comment Rust lines; tests excluded).
+- **Estate size:** 60.35 KiB (61,794 bytes; application directory footprint).
+- **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Rust.
 - **Platform:** Rust Axum HTTP service and reusable rule library.
-- **Code objects count:** 7 named production types and functions (request/decision/error types, assessment logic, routes, and service entry point).
+- **Code objects count:** 96 named production declarations (types, methods, functions, and HTTP handlers).
 - **File types:** `.rs`, `.toml`, `.sql`, `.md`.
 
 ## Business
 
-Applies an illustrative risk policy to flag repeated failed attempts and high-value transactions on new accounts. `APPROVE`, `REVIEW`, and `DECLINE` are recommendations; regulated policy governance and human review remain outside this sample.
+Applies configurable, versioned rules to identify transaction and lending risk, aggregate velocity observations, and open review cases. `APPROVE`, `REVIEW`, and `DECLINE` are recommendations; regulated policy governance and human review remain outside this sample.
 
 ## Technical
 
-The Rust assessment function validates subject, positive amount, and uppercase three-character currency. Decisions are deterministic and include reason codes. Axum exposes the JSON contract used by Payments and Lending. Production feature/model governance remains a separate concern.
+The Rust assessment function validates subject, positive amount, and uppercase three-character currency. The service combines policy evaluation, evidence, scores, risk bands, policy version, case-management state, and audit records. Axum exposes the expanded JSON response used by Payments and Lending. The sample service constructs in-memory stores; durable policy publication, access control, and production model governance remain separate deployment concerns.
 
 ## ER
 
-Each assessment stores a subject type (`PAYMENT` or `LOAN`), subject ID, decision, reason code, model version, and correlation ID. Payment and loan records remain owned by their respective applications.
+Each assessment stores a subject type (`PAYMENT` or `LOAN`), subject ID, decision, reason code, score, policy version, evidence, and correlation ID. Review cases and audit events reference assessments; payment and loan records remain owned by their respective applications.
 
 ## Code Objects
 
 - `AssessmentRequest`: minimal risk inputs without sensitive identity documents.
 - `AssessmentDecision`: machine-readable decision, reason, and manual-review flag.
-- `assess`: deterministic validations and sample risk rules.
-- `src/main.rs`: health endpoint and HTTP risk assessment route.
-- `src/lib.rs`: unit tests cover ordinary approval, high-value new-account review, and invalid amount rejection.
+- `src/policy.rs` and `src/policy_registry.rs`: versioned rules and policy activation.
+- `src/velocity.rs`, `src/case_management.rs`, and `src/decision_audit.rs`: behavior aggregates, review queue lifecycle, and audit events.
+- `src/risk_service.rs`: assessment orchestration and dependency boundaries.
+- `src/main.rs`: health and HTTP assessment endpoints; `src/lib.rs`: reusable rule library and unit tests.
 - `database/schema.sql`: risk decision audit table and subject lookup index.
 
 ## Enterprise Graph
