@@ -1,0 +1,19 @@
+ACCESS DATABASE OBJECT DESCRIPTOR
+Database: ProcurementReview
+Purpose: Store purchase-order variance cases and independent review decisions.
+
+Tables
+- PurchaseOrder(PurchaseOrderId, SupplierId, Currency, OrderedAt)
+- InvoiceLine(InvoiceLineId, PurchaseOrderId, ItemId, OrderedQty, InvoicedQty, UnitPrice)
+- VarianceCase(VarianceCaseId, InvoiceLineId, VarianceType, VarianceAmount, CaseStatus, OwnerId)
+- ReviewDecision(DecisionId, VarianceCaseId, ReviewerId, DecisionCode, DecisionAt, ReasonCode)
+
+Relationships
+- PurchaseOrder 1-to-many InvoiceLine
+- InvoiceLine 1-to-many VarianceCase
+- VarianceCase 1-to-many ReviewDecision
+
+Access objects
+- qOpenVarianceCases: open cases ordered by age and amount
+- qDuplicateInvoiceReferences: duplicate supplier and invoice identifiers
+- qApprovalAuthority: reviewer roles and monetary thresholds

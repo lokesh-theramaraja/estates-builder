@@ -1,0 +1,14 @@
+TREASURY FUNDING LIMITS - WORKSHEET DESCRIPTOR
+Workbook: TreasuryLiquidityForecast
+Worksheet: FundingLimits
+Revision: 3.2
+As-of date: 2026-10-14
+
+Columns
+Currency | LegalEntity | AvailableLiquidity | MinimumOperatingBuffer | StressLimit | ApproverRole
+
+Controls
+- Reject rows without currency, legal entity, or as-of date.
+- Compare stressed liquidity with the minimum operating buffer.
+- Route limit breaches to the liquidity risk officer.
+- Retain the source position identifier with each reviewed row.

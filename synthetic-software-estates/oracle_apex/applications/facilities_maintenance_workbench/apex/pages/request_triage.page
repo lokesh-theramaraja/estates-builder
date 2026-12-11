@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<apexPage applicationId="410" pageId="20" name="Request Triage" version="23.2">
+  <authorizationScheme>FACILITIES_TRIAGE</authorizationScheme>
+  <region name="Open work" type="interactiveReport">
+    <source>select request_id, asset_code, priority_score, requested_date, request_state from maintenance_request where request_state in (:P20_STATE) order by priority_score desc, requested_date</source>
+    <column name="request_id" escape="true"/>
+    <column name="asset_code" escape="true"/>
+    <column name="priority_score" format="999"/>
+    <column name="requested_date" format="YYYY-MM-DD"/>
+    <column name="request_state" displayAs="badge"/>
+  </region>
+  <item name="P20_STATE" type="selectList" required="true">
+    <value>RECEIVED</value><value>VALIDATED</value><value>ASSIGNED</value><value>HELD</value>
+  </item>
+  <button name="ASSIGN" label="Assign work order" action="submit">
+    <condition>authorization FACILITIES_MANAGER and state VALIDATED</condition>
+  </button>
+  <process name="ASSIGN_WORK" point="afterSubmit" transaction="atomic">
+    <call package="maintenance_api" procedure="assign_work_order"/>
+    <onFailure rollback="true" expose="reason_code"/>
+  </process>
+  <audit event="TRIAGE_VIEWED" include="actor_id,request_id,correlation_id"/>
+</apexPage>

@@ -1,0 +1,27 @@
+     H*
+     FWORKORD  IF   E           K DISK
+     FCOMPLOT  IF   E           K DISK
+     FRESERVE  O    E           K DISK
+     C           ORDERID   CHAINWORKORD               90
+     C   N90     MOVE      'ORDER_NOT_FOUND' ERRMSG
+     C   N90     GOTO      FINISH
+     C           STATUS    IFEQ      'RELEASED'
+     C                     EXSR      ALLOCATE
+     C                     ELSE
+     C                     MOVE      'ORDER_NOT_RELEASED' ERRMSG
+     C                     ENDIF
+     C                     SETON                     LR
+     C           ALLOCATE  BEGSR
+     C           ITEMID    CHAINCOMPLOT               91
+     C   N91     MOVE      'COMPONENT_NOT_FOUND' ERRMSG
+     C   N91     ENDSR
+     C           ONHAND    SUB       RESERVED   AVAIL  9 2
+     C           AVAIL     IFGT      0
+     C                     MOVE      'ALLOCATED' ALSTAT
+     C                     WRITE     RSVREC
+     C                     ELSE
+     C                     MOVE      'SHORTAGE' ALSTAT
+     C                     ENDIF
+     C                     ENDSR
+     C           FINISH    TAG
+     C                     SETON                     LR

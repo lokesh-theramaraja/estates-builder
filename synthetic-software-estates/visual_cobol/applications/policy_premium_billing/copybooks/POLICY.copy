@@ -1,0 +1,14 @@
+       01  POLICY-RECORD.
+           05 POLICY-ID              PIC X(16).
+           05 POLICY-TERM-START      PIC 9(8).
+           05 POLICY-TERM-END        PIC 9(8).
+           05 POLICY-STATUS          PIC X(10).
+           05 BILLING-FREQUENCY      PIC X.
+           05 BASE-PREMIUM           PIC S9(11)V99 COMP-3.
+           05 DEDUCTIBLE-AMOUNT      PIC S9(9)V99 COMP-3.
+           05 COVERAGE-COUNT         PIC 99 COMP.
+           05 COVERAGE-TABLE OCCURS 1 TO 12 TIMES
+              DEPENDING ON COVERAGE-COUNT.
+             10 COVERAGE-CODE        PIC X(8).
+             10 COVERAGE-LIMIT       PIC S9(11)V99 COMP-3.
+             10 RATE-FACTOR          PIC 9V9999 COMP-3.

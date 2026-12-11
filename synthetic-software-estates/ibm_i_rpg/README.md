@@ -22,6 +22,7 @@ Northstar Precision Manufacturing is a fictional manufacturer of industrial sens
 | APP-104 | Shop Floor Execution | Plant Operations | Transaction-oriented shop-floor system | IBM i 5250 and data queue |
 | APP-105 | Quality Inspection | Quality Assurance | Workflow-oriented inspection module | IBM i interactive and batch objects |
 | APP-106 | Shipping and Logistics | Logistics | Shipment transaction system | IBM i 5250 and carrier interface |
+| APP-718 | Manufacturing Work Order Fulfillment | Manufacturing | IBM i RPGLE, Db2 for i, SQLRPGLE, data queues, CL deployment | [`applications/manufacturing_work_order_fulfillment/`](./applications/manufacturing_work_order_fulfillment/) |
 
 ## Shared Manufacturing Domain
 
@@ -85,3 +86,11 @@ The per-application `deployment/build.txt` files show example IBM i compile and 
 ## Limitations
 
 The source artefacts are representative examples and have not been compiled on IBM i. Some repository adapters, transactional DB2 updates, screen files, carrier integration, and operational security controls remain illustrative or unimplemented.
+
+## Enterprise Context
+
+**Business purpose:** Schedules and executes work orders with material reservations, operation reporting and lot traceability.
+
+**Functional areas:** Order release and component allocation, Operation start/complete, Yield and scrap accounting, Lot trace and shipment readiness.
+
+**Enterprise dependencies:** T-SQL warehouse allocation, SAP CPI supplier integration.

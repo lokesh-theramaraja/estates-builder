@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EnterpriseArtifact name="Supplier Invoice and ASN Integration" platform="SAP Cloud Integration (CPI)" version="1.0">
+  <purpose>Validates and routes supplier invoices and advance shipment notices between ERP, portal and warehouse systems.</purpose>
+  <owner>Operations Control</owner>
+  <correlationField>correlationId</correlationField>
+  <auditRequired>true</auditRequired>
+  <functionalAreas>
+    <area sequence="1" name="Partner identity and endpoint routing" failureQueue="owned-exceptions"/>
+    <area sequence="2" name="Invoice schema validation" failureQueue="owned-exceptions"/>
+    <area sequence="3" name="ASN transformation and delivery" failureQueue="owned-exceptions"/>
+    <area sequence="4" name="Retry, quarantine and reconciliation" failureQueue="owned-exceptions"/>
+  </functionalAreas>
+  <stateTransitions>
+    <transition from="RECEIVED" to="VALIDATED" guard="required-fields-present"/>
+    <transition from="VALIDATED" to="APPROVED" guard="role-and-policy-checks-pass"/>
+    <transition from="VALIDATED" to="HELD" guard="evidence-or-limit-exception"/>
+    <transition from="HELD" to="APPROVED" guard="authorized-review-and-recheck"/>
+  </stateTransitions>
+</EnterpriseArtifact>

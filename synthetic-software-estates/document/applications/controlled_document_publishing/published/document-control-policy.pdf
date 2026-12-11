@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1134 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+(Controlled Document Publishing) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Controls policy drafting, review, versioning, accessibility checks and publication across regulated business units.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(CONTROLLED RECORD • Revision 3.2) Tj
+0 -16 Td
+(Owner: Operations Control) Tj
+0 -16 Td
+(As of: 2026-10-14) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Functional areas:) Tj
+0 -16 Td
+(- Authoring and metadata validation) Tj
+0 -16 Td
+(- Review routing and sign-off) Tj
+0 -16 Td
+(- Version and retention control) Tj
+0 -16 Td
+(- Accessible publication and distribution) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Decision controls:) Tj
+0 -16 Td
+(- Evidence completeness and record identity are checked before a state transition.) Tj
+0 -16 Td
+(- Approval requires the correct role, a reason code and an unambiguous correlation reference.) Tj
+0 -16 Td
+(- An exception is assigned to an accountable queue; it is never silently discarded.) Tj
+0 -16 Td
+(- The approved record, audit trail and outbound event are retained together.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Fictional record: CASE-1042 | Status: REVIEW | No real personal data) Tj
+0 -16 Td
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1497
+%%EOF

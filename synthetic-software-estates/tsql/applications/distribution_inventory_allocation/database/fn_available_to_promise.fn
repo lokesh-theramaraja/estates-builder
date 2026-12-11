@@ -1,0 +1,12 @@
+CREATE OR ALTER FUNCTION inventory.fn_available_to_promise
+(@WarehouseId int, @Sku varchar(32))
+RETURNS decimal(12,3)
+AS
+BEGIN
+    DECLARE @Available decimal(12,3);
+    SELECT @Available = COALESCE(SUM(l.OnHand), 0)
+      FROM inventory.InventoryLot AS l
+     WHERE l.WarehouseId = @WarehouseId AND l.Sku = @Sku
+       AND l.QualityState = 'RELEASED';
+    RETURN @Available;
+END;

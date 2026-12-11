@@ -1,0 +1,9 @@
+scenario,expected_outcome,assertions
+valid_complete_request,APPROVED,decision and audit commit together
+missing_identifier,HELD,stable reason code and no outbound event
+negative_amount,REJECTED,constraint prevents persistence
+stale_version,CONFLICT,no state overwrite and caller must reload
+incomplete_evidence,HELD,assigned exception owner and due date
+retry_same_event,IDEMPOTENT,no duplicate business effect
+unauthorized_transition,FORBIDDEN,no audit data leak and no state change
+reconciliation_mismatch,BLOCKED,close gate remains closed

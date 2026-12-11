@@ -1,0 +1,6 @@
+INSERT inventory.Warehouse(WarehouseId, Code, TimeZoneId, Active)
+VALUES (101, 'NORTH-DC', 'America/Chicago', 1), (102, 'COAST-DC', 'America/Los_Angeles', 1);
+INSERT inventory.InventoryLot(WarehouseId, Sku, LotCode, OnHand, QualityState, ReceivedAt)
+VALUES (101, 'SKU-441', 'LOT-26-081', 240.000, 'RELEASED', '2026-10-12T08:30:00'),
+       (101, 'SKU-441', 'LOT-26-082', 80.000, 'QUARANTINED', '2026-10-13T10:00:00'),
+       (102, 'SKU-441', 'LOT-26-079', 110.000, 'RELEASED', '2026-10-10T07:15:00');

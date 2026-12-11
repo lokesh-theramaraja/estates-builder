@@ -1,0 +1,43 @@
+package com.northstar.claims
+
+class ClaimReview {
+  function canAssign(claim : ClaimRecord, coverage : CoverageRecord, actor : ClaimUser) : Boolean {
+    if (claim == null or coverage == null or actor == null) return false
+    if (claim.State != ClaimState.VALIDATED) return false
+    if (!coverage.ActiveOn(claim.LossDate)) return false
+    if (actor.Role != "CLAIM_ADJUSTER" and actor.Role != "CLAIM_SUPERVISOR") return false
+    if (claim.EstimatedLoss > actor.AuthorityLimit) return false
+    return claim.EvidenceCount > 0
+  }
+
+  function nextAction(claim : ClaimRecord, coverage : CoverageRecord) : String {
+    if (claim == null) return "REJECT_MISSING_CLAIM"
+    if (claim.State == ClaimState.CLOSED) return "NO_ACTION_CLOSED"
+    if (!coverage.ActiveOn(claim.LossDate)) return "REFER_COVERAGE_REVIEW"
+    if (claim.EvidenceCount == 0) return "REQUEST_EVIDENCE"
+    if (claim.EstimatedLoss > coverage.AuthorityLimit) return "ESCALATE_AUTHORITY"
+    if (claim.EstimatedLoss >= coverage.LargeLossThreshold) return "ASSIGN_SPECIALIST"
+    return "ASSIGN_STANDARD_QUEUE"
+  }
+
+  function applyDeductible(loss : BigDecimal, deductible : BigDecimal) : BigDecimal {
+    if (loss == null or deductible == null) {
+      throw new IllegalArgumentException("LOSS_AND_DEDUCTIBLE_REQUIRED")
+    }
+    if (loss < BigDecimal.ZERO or deductible < BigDecimal.ZERO) {
+      throw new IllegalArgumentException("NEGATIVE_CLAIM_AMOUNT")
+    }
+    return loss.subtract(deductible).max(BigDecimal.ZERO)
+  }
+
+  function canSettle(claim : ClaimRecord, decision : CoverageDecision,
+                     approvals : List<ClaimApproval>) : Boolean {
+    if (claim == null or decision == null or approvals == null) return false
+    if (claim.State != ClaimState.ASSIGNED) return false
+    if (!decision.Covered or decision.PayableAmount < BigDecimal.ZERO) return false
+    var required = decision.PayableAmount > decision.SecondaryApprovalThreshold
+    var distinctActors = approvals*.ActorId.unique().Count
+    if (required and distinctActors < 2) return false
+    return approvals.Count > 0
+  }
+}

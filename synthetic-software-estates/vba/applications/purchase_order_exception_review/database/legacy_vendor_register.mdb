@@ -1,0 +1,20 @@
+LEGACY DATABASE OBJECT DESCRIPTOR
+Database: LegacyVendorRegister
+Purpose: Source vendor master attributes used to validate procurement and invoice imports.
+
+Table: VendorMaster
+- VendorId: stable supplier key
+- LegalName: registered supplier name
+- PaymentTermsCode: approved payment schedule
+- CurrencyCode: settlement currency
+- TaxReferenceStatus: validation state, not the tax identifier
+- ActiveFrom / ActiveThrough: effective period
+- RemittanceProfileId: protected reference to settlement details
+
+Indexes
+- Unique VendorId
+- LegalName and ActiveThrough for duplicate and inactive-vendor review
+
+Linked-data contract
+- ProcurementReview resolves VendorId before opening an exception case.
+- Changes to payment terms require a procurement controller decision.

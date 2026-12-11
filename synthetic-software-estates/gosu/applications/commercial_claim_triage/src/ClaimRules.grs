@@ -1,0 +1,23 @@
+package com.northstar.claims
+
+rule "Missing evidence holds initial assignment" {
+  when {
+    ClaimRecord.State == ClaimState.RECEIVED
+    ClaimRecord.EvidenceCount == 0
+  }
+  then {
+    ClaimRecord.State = ClaimState.HELD
+    ClaimRecord.HoldReason = "EVIDENCE_REQUIRED"
+  }
+}
+
+rule "Loss above local authority requires supervisor review" {
+  when {
+    ClaimRecord.State == ClaimState.VALIDATED
+    ClaimRecord.EstimatedLoss > CoverageRecord.AuthorityLimit
+  }
+  then {
+    ClaimRecord.SupervisorReviewRequired = true
+    ClaimRecord.HoldReason = "AUTHORITY_REVIEW"
+  }
+}

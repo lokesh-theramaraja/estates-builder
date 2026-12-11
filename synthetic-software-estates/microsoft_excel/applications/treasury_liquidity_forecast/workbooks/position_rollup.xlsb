@@ -1,0 +1,14 @@
+TREASURY POSITION ROLLUP - WORKSHEET DESCRIPTOR
+Workbook: TreasuryLiquidityForecast
+Worksheet: PositionRollup
+Revision: 3.2
+As-of date: 2026-10-14
+
+Columns
+BranchId | LegalEntity | Currency | OpeningBalance | Inflows | Outflows | ClosingBalance | SourceBatchId
+
+Controls
+- Group balances by legal entity and currency.
+- Reconcile opening balance plus inflows less outflows to closing balance.
+- Quarantine source batches with duplicate branch and currency keys.
+- Preserve source batch and reconciliation status for approval review.

@@ -1,0 +1,8 @@
+INPUT 'Case identifier' #CASE-ID
+INPUT 'Gross monthly income' #GROSS-INCOME
+INPUT 'Allowable deductions' #ALLOWANCE
+INPUT 'Household members' #HOUSEHOLD-SIZE
+INPUT 'Countable resources' #RESOURCE-COUNT
+IF #CASE-ID = MASK (20A)
+  WRITE 'CASE-ID-REQUIRED'
+END-IF

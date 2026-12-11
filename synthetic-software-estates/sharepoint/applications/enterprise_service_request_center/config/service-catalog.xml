@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EnterpriseArtifact name="Enterprise Service Request Center" platform="Microsoft SharePoint" version="1.0">
+  <purpose>Provides governed service request intake, assignment, approval and knowledge links for internal departments.</purpose>
+  <owner>Operations Control</owner>
+  <correlationField>correlationId</correlationField>
+  <auditRequired>true</auditRequired>
+  <functionalAreas>
+    <area sequence="1" name="Request form and taxonomy" failureQueue="owned-exceptions"/>
+    <area sequence="2" name="Department routing and SLA" failureQueue="owned-exceptions"/>
+    <area sequence="3" name="Approval and escalation" failureQueue="owned-exceptions"/>
+    <area sequence="4" name="Knowledge link and closure survey" failureQueue="owned-exceptions"/>
+  </functionalAreas>
+  <stateTransitions>
+    <transition from="RECEIVED" to="VALIDATED" guard="required-fields-present"/>
+    <transition from="VALIDATED" to="APPROVED" guard="role-and-policy-checks-pass"/>
+    <transition from="VALIDATED" to="HELD" guard="evidence-or-limit-exception"/>
+    <transition from="HELD" to="APPROVED" guard="authorized-review-and-recheck"/>
+  </stateTransitions>
+</EnterpriseArtifact>
