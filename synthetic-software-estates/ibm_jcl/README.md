@@ -14,6 +14,10 @@ Mainframe JCL estate for nightly close and regulated data feeds. It uses explici
 
 Nightly close runs ledger calculation and conditional validation. Secure Data Feed copies inbound data to an outbound dataset. Confirm dataset names, dispositions, security rules, and restart design before submission.
 
+## Required Artefacts
+
+Each application estate contains `.ctl`, `.jcl`, `.prc`, and `.proc` assets. The control files hold business parameters and datasets, `.prc` files document the procedure workflow, `.proc` files provide cataloged JCL procedure bodies, and `.jcl` files define the submitted jobs.
+
 ## Enterprise Context
 
 **Business purpose:** Reconciles approved supplier invoices with remittance acknowledgements in a restartable z/OS batch cycle.

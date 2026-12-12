@@ -3,9 +3,9 @@
 ## About Repo
 
 - **Description:** Defines a JCL job for calculating and validating a banking general-ledger close.
-- **Lines of code:** 0 production source LOC (nonblank, non-comment lines; tests excluded).
-- **Repo size:** 1.28 KiB (1,313 bytes; application directory footprint).
-- **File types:** `.jcl`, `.md`.
+- **Lines of code:** 30 production source LOC (nonblank, non-comment lines across `.jcl`, `.ctl`, `.prc`, and `.proc`; tests excluded).
+- **Repo size:** 2.09 KiB (2,135 bytes; exact application directory footprint).
+- **File types:** `.ctl`, `.jcl`, `.md`, `.prc`, `.proc`.
 - **PII/PCI/other sensitive data:** Financial close schedules and ledger dataset names are operationally sensitive. The job definition contains no customer-level PII or payment-card records.
 
 ## Overview

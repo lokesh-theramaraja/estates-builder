@@ -3,9 +3,9 @@
 ## About Repo
 
 - **Description:** Reconciles approved supplier invoices with remittance acknowledgements in a restartable z/OS batch cycle.
-- **Lines of code:** 28 production source LOC (verified nonblank, non-comment lines; tests and documentation excluded).
-- **Repo size:** 7.33 KiB (7,504 bytes; exact application directory footprint).
-- **File types:** `.csv`, `.jcl`, `.md`.
+- **Lines of code:** 57 production source LOC (verified nonblank, non-comment lines across `.jcl`, `.ctl`, `.prc`, `.proc`, and test content excluded).
+- **Repo size:** 8.41 KiB (8,611 bytes; exact application directory footprint).
+- **File types:** `.ctl`, `.csv`, `.jcl`, `.md`, `.prc`, `.proc`.
 - **PII/PCI/other sensitive data:** Supplier bank routing and invoice details are commercially sensitive; no real supplier identity or account data is present.
 
 ## Business

@@ -3,9 +3,9 @@
 ## About Repo
 
 - **Description:** Copies an inbound enterprise data file to an outbound batch dataset using a standard z/OS utility.
-- **Lines of code:** 0 production source LOC (nonblank, non-comment lines; tests excluded).
-- **Repo size:** 1.22 KiB (1,247 bytes; application directory footprint).
-- **File types:** `.jcl`, `.md`.
+- **Lines of code:** 28 production source LOC (nonblank, non-comment lines across `.jcl`, `.ctl`, `.prc`, and `.proc`; tests excluded).
+- **Repo size:** 1.95 KiB (1,992 bytes; exact application directory footprint).
+- **File types:** `.ctl`, `.jcl`, `.md`, `.prc`, `.proc`.
 - **PII/PCI/other sensitive data:** Inbound/outbound dataset names and feed contents may contain confidential enterprise data. The job definition contains no populated PII or payment-card records.
 
 ## Overview
