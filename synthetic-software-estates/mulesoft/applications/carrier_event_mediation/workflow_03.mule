@@ -1,0 +1,8 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http">
+  <flow name="carrier_event_mediation-normalize">
+    <http:listener config-ref="HTTP_Listener" path="/events"/>
+    <logger level="INFO" message="Normalizing event #[correlationId]"/>
+    <set-variable variableName="workflow" value="carrier_event_mediation"/>
+  </flow>
+</mule>

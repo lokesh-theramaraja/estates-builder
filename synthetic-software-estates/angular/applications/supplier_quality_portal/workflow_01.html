@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Supplier Quality Portal</title></head>
+<body>
+  <main>
+    <h1>Supplier Quality Portal</h1>
+    <p>Supplier quality teams triage non-conformance reports, request corrective actions, and verify evidence before releasing a lot.</p>
+    <form aria-label="Supplier Quality Portal request">
+      <label for="reference">Work reference</label>
+      <input id="reference" name="reference" required maxlength="40">
+      <label for="decision">Workflow decision</label>
+      <select id="decision" name="decision" required><option value="">Choose</option><option>Review</option><option>Approve</option></select>
+      <button type="submit">Save review</button>
+    </form>
+  </main>
+</body>
+</html>

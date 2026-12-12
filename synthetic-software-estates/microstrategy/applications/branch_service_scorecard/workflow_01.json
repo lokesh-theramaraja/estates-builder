@@ -1,0 +1,10 @@
+{
+  "application": "branch_service_scorecard",
+  "workflow": "Analysts compare branch queue times, service completion, and survey response trends for the weekly operating review.",
+  "validation": "Scorecards suppress small cohorts and exclude incomplete branch-day observations from rate calculations.",
+  "events": [
+    "workflow.accepted",
+    "workflow.rejected"
+  ],
+  "dataClassification": "synthetic; no real customer data"
+}

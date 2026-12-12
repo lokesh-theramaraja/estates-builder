@@ -1,0 +1,10 @@
+{
+  "appName": "travel_exception_approval",
+  "screen": "TravelExceptionForm",
+  "formula": "If(EstimatedCost > DelegatedLimit, 'SecondApproval', 'ManagerReview')",
+  "requiredFields": [
+    "BusinessPurpose",
+    "EstimatedCost",
+    "Destination"
+  ]
+}

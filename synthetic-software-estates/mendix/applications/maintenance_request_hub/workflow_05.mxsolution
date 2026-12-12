@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxsolution name="maintenance_request_hub" owner="operations">
+  <workflow>Plant staff report asset issues, attach work context, and route priority requests to maintenance planners.</workflow>
+  <rule>A safety-critical request is escalated immediately and cannot be downgraded without a supervisor decision.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</mxsolution>

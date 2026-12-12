@@ -1,0 +1,3 @@
+# Vendor Onboarding Process
+workflow=The process gathers tax, banking, and risk attestations, then routes approval according to vendor spend tier.
+control=A vendor cannot be activated until sanctions screening and dual approval are recorded.

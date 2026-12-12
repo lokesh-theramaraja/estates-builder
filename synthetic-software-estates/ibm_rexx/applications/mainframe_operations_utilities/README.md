@@ -3,9 +3,9 @@
 ## About Repo
 
 - **Description:** Validates the presence of a job name before an operations utility proceeds.
-- **Lines of code:** 6 production source LOC (nonblank, non-comment lines; tests excluded).
-- **Repo size:** 1.13 KiB (1,160 bytes; application directory footprint).
-- **File types:** `.md`, `.rexx`.
+- **Lines of code:** 28 production source LOC (nonblank, non-comment lines; tests excluded).
+- **Repo size:** 2.2841796875 KiB (2,339 bytes; application directory footprint).
+- **File types:** `.md`, `.rex`, `.rexx`.
 - **PII/PCI/other sensitive data:** Job names and operations metadata are internal operational information. No customer PII or payment-card data is modeled.
 
 ## Overview
@@ -26,6 +26,11 @@ Validates the presence of a job name before an operations utility proceeds.
 ## Structure
 
 - `check_job.rexx`: job-name validation utility
+- `export_accepted_jobs.rex`: exports only acknowledged queue records and returns explicit error codes
+- `export_accepted_jobs.rex`: exports only acknowledged queue records and returns explicit error codes
+- `export_accepted_jobs.rex`: exports only acknowledged queue records and returns explicit error codes
+- `export_accepted_jobs.rex`: exports only acknowledged queue records and returns explicit error codes
+- `export_accepted_jobs.rex`: exports only acknowledged queue records and returns explicit error codes
 
 ## Configuration
 

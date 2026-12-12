@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="incident_major_event" owner="operations">
+  <workflow>Service desk operators declare a major incident, assign an incident commander, and maintain an audited update cadence.</workflow>
+  <rule>A major incident cannot be resolved until customer impact, recovery validation, and communication closure are recorded.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

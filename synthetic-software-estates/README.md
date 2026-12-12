@@ -44,6 +44,41 @@ All organisations, records, identifiers, and sample data are fictional. Source a
 | T-SQL (SQL Server) | 1 | Logistics and Supply Chain | [`tsql/`](./tsql/) |
 | VBA | 1 | Finance and Procurement | [`vba/`](./vba/) |
 | Visual COBOL (Micro Focus) | 1 | Insurance and Risk Management | [`visual_cobol/`](./visual_cobol/) |
+| Android | 1 | Logistics and Supply Chain | [`android/`](./android/) |
+| Angular | 1 | Manufacturing | [`angular/`](./angular/) |
+| Appian | 1 | Insurance and Risk Management | [`appian/`](./appian/) |
+| ASP.NET Web Forms | 1 | Human Resources | [`csharp/`](./csharp/) |
+| Cloud Platform | 1 | Enterprise Platform Engineering | [`cloud_platform/`](./cloud_platform/) |
+| COBOL | 1 | Insurance and Risk Management | [`cobol/`](./cobol/) |
+| Delphi | 1 | Healthcare and Life Sciences | [`delphi/`](./delphi/) |
+| Container Delivery | 1 | Logistics and Supply Chain | [`dockerfile/`](./dockerfile/) |
+| Easytrieve | 1 | Banking and Financial Services | [`easytrieve/`](./easytrieve/) |
+| Generic Configuration | 1 | Enterprise Operations | [`generic/`](./generic/) |
+| Go | 1 | Logistics and Supply Chain | [`go/`](./go/) |
+| GraphQL | 1 | Retail and E-commerce | [`graphql/`](./graphql/) |
+| Healthcare EDI | 1 | Healthcare and Life Sciences | [`healthcare/`](./healthcare/) |
+| HLASM | 1 | Banking and Financial Services | [`hlasm/`](./hlasm/) |
+| IBM BPM | 1 | Procurement | [`ibm_bpm/`](./ibm_bpm/) |
+| iOS | 1 | Healthcare and Life Sciences | [`ios/`](./ios/) |
+| Java | 1 | Banking and Financial Services | [`java/`](./java/) |
+| Mainframe | 1 | Insurance and Risk Management | [`mainframe/`](./mainframe/) |
+| Microsoft Project Manifests | 1 | Enterprise Resource Planning | [`manifest/`](./manifest/) |
+| Mendix | 1 | Manufacturing | [`mendix/`](./mendix/) |
+| MicroStrategy | 1 | Banking and Financial Services | [`microstrategy/`](./microstrategy/) |
+| MuleSoft | 1 | Logistics and Supply Chain | [`mulesoft/`](./mulesoft/) |
+| Node.js | 1 | Retail and E-commerce | [`nodejs/`](./nodejs/) |
+| Jupyter Notebook | 1 | Retail and E-commerce | [`notebook/`](./notebook/) |
+| OpenAPI | 1 | Manufacturing | [`openapi/`](./openapi/) |
+| Pega | 1 | Banking and Financial Services | [`pega/`](./pega/) |
+| PL/SQL | 1 | Logistics and Supply Chain | [`plsql/`](./plsql/) |
+| Microsoft Power Platform | 1 | Human Resources | [`power_apps/`](./power_apps/) |
+| Salesforce | 1 | Customer Relationship Management | [`salesforce/`](./salesforce/) |
+| SAP ABAP | 1 | Procurement | [`sap_abap/`](./sap_abap/) |
+| ServiceNow | 1 | Enterprise IT Operations | [`servicenow/`](./servicenow/) |
+| Shell Automation | 1 | Enterprise Operations | [`shell/`](./shell/) |
+| Terraform | 1 | Enterprise Platform Engineering | [`terraform/`](./terraform/) |
+| UiPath | 1 | Finance and Procurement | [`uipath/`](./uipath/) |
+| Vue | 1 | Logistics and Supply Chain | [`vue/`](./vue/) |
 
 The additional technology estate folder list and application counts are also available in [`ADDITIONAL-ESTATES-INDEX.md`](./ADDITIONAL-ESTATES-INDEX.md).
 
@@ -53,7 +88,7 @@ The additional technology estate folder list and application counts are also ava
 - Application directories contain their own README describing purpose, technologies, capabilities, structure, configuration, and known limitations.
 - Platform READMEs hold organization or domain context, application registries, shared models, and integration details.
 - The Apache Struts and IBM i platform READMEs also include shared domain models, application relationships, and architecture context.
-- Technology estates use platform-native artifacts including `.jil`, `.c`, `.c++`, `.bms`, `.ddl`, `.fex`, `.dbd`, `.xhtml`, `.nat`, `.pl`, `.pli`, `.srd`, `.rexx`, `.jcl`, `.gs`, `.pcf`, `.tsx`, `.pyx`, `.sqlrpgle`, `.iflw`, `.sas`, `.aspx`, `.xlsx`, `.docx`, and `.pdf`.
+- Technology estates use platform-native artifacts including `.jil`, `.c`, `.c++`, `.bms`, `.ddl`, `.fex`, `.dbd`, `.xhtml`, `.nat`, `.pl`, `.pli`, `.srd`, `.rexx`, `.rex`, `.jcl`, `.gs`, `.pcf`, `.tsx`, `.pyx`, `.sqlrpgle`, `.iflw`, `.sas`, `.aspx`, `.xlsx`, `.docx`, `.pdf`, `.kt`, `.go`, `.gql`, `.ipynb`, `.tf`, `.xaml`, `.abap`, `.swift`, and `.vue`.
 
 ## Verification Notes
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="claims_intake_workflow" owner="operations">
+  <workflow>Claims staff capture a first notice, route it by severity, and request missing evidence before an adjuster assignment.</workflow>
+  <rule>High-severity claims are routed to a licensed adjuster and cannot enter assessment with missing loss date or policy reference.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

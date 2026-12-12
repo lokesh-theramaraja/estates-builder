@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service Entitlement Console</title></head>
+<body>
+  <main>
+    <h1>Service Entitlement Console</h1>
+    <p>A support agent checks service entitlement, captures a case note, and routes unresolved incidents by product tier.</p>
+    <form aria-label="Service Entitlement Console request">
+      <label for="reference">Work reference</label>
+      <input id="reference" name="reference" required maxlength="40">
+      <label for="decision">Workflow decision</label>
+      <select id="decision" name="decision" required><option value="">Choose</option><option>Review</option><option>Approve</option></select>
+      <button type="submit">Save review</button>
+    </form>
+  </main>
+</body>
+</html>

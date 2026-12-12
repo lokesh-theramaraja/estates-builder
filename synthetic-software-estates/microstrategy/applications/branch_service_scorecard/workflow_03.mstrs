@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mstrs name="branch_service_scorecard" owner="operations">
+  <workflow>Analysts compare branch queue times, service completion, and survey response trends for the weekly operating review.</workflow>
+  <rule>Scorecards suppress small cohorts and exclude incomplete branch-day observations from rate calculations.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</mstrs>

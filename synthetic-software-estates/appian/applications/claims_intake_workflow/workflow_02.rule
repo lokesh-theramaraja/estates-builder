@@ -1,0 +1,4 @@
+rule "claims_intake_workflow.eligibility"
+when reference is present and status == "READY"
+then allowNextStep = true
+otherwise requireReviewReason = "High-severity claims are routed to a licensed adjuster and cannot enter assessment with missing loss date or policy reference."

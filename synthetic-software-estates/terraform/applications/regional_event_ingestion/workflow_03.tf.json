@@ -1,0 +1,14 @@
+{
+  "resource": {
+    "example_queue": {
+      "workflow_events": {
+        "name": "regional_event_ingestion-events",
+        "encrypted": true,
+        "labels": {
+          "owner": "platform-operations",
+          "data_class": "internal"
+        }
+      }
+    }
+  }
+}

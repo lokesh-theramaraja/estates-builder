@@ -1,0 +1,10 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="invoice_exception_reconciliation.Main">
+  <Sequence DisplayName="Invoice Exception Reconciliation">
+    <WriteLine Text="Compare invoice header to received purchase-order quantities"/>
+    <If Condition="[String.IsNullOrWhiteSpace(reference)]">
+      <Then><Throw Exception="[New System.Exception(&quot;Reference required&quot;)]"/></Then>
+    </If>
+    <WriteLine Text="Route mismatches to a human reviewer; do not post automatically"/>
+  </Sequence>
+</Activity>

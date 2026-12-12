@@ -1,0 +1,7 @@
+FILE INFILE DISK INPUT
+JOB INPUT INFILE
+  IF WORK-REFERENCE = SPACES
+    DISPLAY 'REJECT: reference is required'
+  ELSE
+    DISPLAY 'REVIEW: Daily Settlement Extract'
+  END-IF

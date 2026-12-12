@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="inventory_reorder_planning" owner="operations">
+  <workflow>The database package calculates reorder proposals from on-hand stock, open purchase orders, and lead-time demand.</workflow>
+  <rule>A proposal is emitted only when projected stock falls below the item reorder point and the supplier is active.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

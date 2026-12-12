@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="enterprise_partner_registry" owner="operations">
+  <workflow>Operations records partner capabilities, supported regions, contact routing, and onboarding status in a portable registry.</workflow>
+  <rule>A partner is active only when its owner, supported region, and incident contact are present.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

@@ -1,0 +1,8 @@
+repositories: []
+releases:
+  - name: warehouse_label_service
+    namespace: operations
+    chart: ./charts/workflow-service
+    values:
+      - environment: test
+        readinessProbe: /health/ready

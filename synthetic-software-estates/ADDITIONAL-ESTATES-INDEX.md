@@ -38,5 +38,40 @@
 | tsql | Small | 1 | Logistics and Supply Chain | [`tsql/`](./tsql/) |
 | vba | Small | 1 | Finance and Procurement | [`vba/`](./vba/) |
 | visual_cobol | Small | 1 | Insurance and Risk Management | [`visual_cobol/`](./visual_cobol/) |
+| android | Small | 1 | Logistics and Supply Chain | [`android/`](./android/) |
+| angular | Small | 1 | Manufacturing | [`angular/`](./angular/) |
+| appian | Small | 1 | Insurance and Risk Management | [`appian/`](./appian/) |
+| csharp | Small | 1 | Human Resources | [`csharp/`](./csharp/) |
+| cloud_platform | Small | 1 | Enterprise Platform Engineering | [`cloud_platform/`](./cloud_platform/) |
+| cobol | Small | 1 | Insurance and Risk Management | [`cobol/`](./cobol/) |
+| delphi | Small | 1 | Healthcare and Life Sciences | [`delphi/`](./delphi/) |
+| dockerfile | Small | 1 | Logistics and Supply Chain | [`dockerfile/`](./dockerfile/) |
+| easytrieve | Small | 1 | Banking and Financial Services | [`easytrieve/`](./easytrieve/) |
+| generic | Small | 1 | Enterprise Operations | [`generic/`](./generic/) |
+| go | Small | 1 | Logistics and Supply Chain | [`go/`](./go/) |
+| graphql | Small | 1 | Retail and E-commerce | [`graphql/`](./graphql/) |
+| healthcare | Small | 1 | Healthcare and Life Sciences | [`healthcare/`](./healthcare/) |
+| hlasm | Small | 1 | Banking and Financial Services | [`hlasm/`](./hlasm/) |
+| ibm_bpm | Small | 1 | Procurement | [`ibm_bpm/`](./ibm_bpm/) |
+| ios | Small | 1 | Healthcare and Life Sciences | [`ios/`](./ios/) |
+| java | Small | 1 | Banking and Financial Services | [`java/`](./java/) |
+| mainframe | Small | 1 | Insurance and Risk Management | [`mainframe/`](./mainframe/) |
+| manifest | Small | 1 | Enterprise Resource Planning | [`manifest/`](./manifest/) |
+| mendix | Small | 1 | Manufacturing | [`mendix/`](./mendix/) |
+| microstrategy | Small | 1 | Banking and Financial Services | [`microstrategy/`](./microstrategy/) |
+| mulesoft | Small | 1 | Logistics and Supply Chain | [`mulesoft/`](./mulesoft/) |
+| nodejs | Small | 1 | Retail and E-commerce | [`nodejs/`](./nodejs/) |
+| notebook | Small | 1 | Retail and E-commerce | [`notebook/`](./notebook/) |
+| openapi | Small | 1 | Manufacturing | [`openapi/`](./openapi/) |
+| pega | Small | 1 | Banking and Financial Services | [`pega/`](./pega/) |
+| plsql | Small | 1 | Logistics and Supply Chain | [`plsql/`](./plsql/) |
+| power_apps | Small | 1 | Human Resources | [`power_apps/`](./power_apps/) |
+| salesforce | Small | 1 | Customer Relationship Management | [`salesforce/`](./salesforce/) |
+| sap_abap | Small | 1 | Procurement | [`sap_abap/`](./sap_abap/) |
+| servicenow | Small | 1 | Enterprise IT Operations | [`servicenow/`](./servicenow/) |
+| shell | Small | 1 | Enterprise Operations | [`shell/`](./shell/) |
+| terraform | Small | 1 | Enterprise Platform Engineering | [`terraform/`](./terraform/) |
+| uipath | Small | 1 | Finance and Procurement | [`uipath/`](./uipath/) |
+| vue | Small | 1 | Logistics and Supply Chain | [`vue/`](./vue/) |
 
 No proprietary source or credentials are included. Toolchain compilation and live database deployment were not available for all languages.

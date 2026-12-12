@@ -3,9 +3,16 @@
 <struts>
   <constant name="struts.devMode" value="false"/>
   <constant name="struts.action.extension" value="action"/>
+  <constant name="struts.custom.i18n.resources" value="messages"/>
   <package name="loan-origination" extends="json-default" namespace="/api">
     <action name="loan-applications" class="com.meridian.lending.action.LoanApplicationAction">
       <result type="json"><param name="root">response</param></result>
+      <result name="error" type="json"><param name="root">response</param></result>
+    </action>
+  </package>
+  <package name="loan-pages" extends="struts-default" namespace="/loans">
+    <action name="apply-page">
+      <result>/WEB-INF/views/loan-intake.jsp</result>
     </action>
   </package>
 </struts>

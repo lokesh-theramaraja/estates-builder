@@ -1,0 +1,11 @@
+#%RAML 1.0
+title: Carrier Event Mediation
+version: v1
+baseUri: https://api.example.invalid/carrier_event_mediation/v1
+/work-items/{reference}:
+  get:
+    responses:
+      200:
+        body:
+          application/json:
+            example: { "reference": "TEST-100", "state": "READY" }

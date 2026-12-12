@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="service_entitlement_console" owner="operations">
+  <workflow>A support agent checks service entitlement, captures a case note, and routes unresolved incidents by product tier.</workflow>
+  <rule>Entitlement is evaluated from the active service contract at case-open time and changes are audit logged.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

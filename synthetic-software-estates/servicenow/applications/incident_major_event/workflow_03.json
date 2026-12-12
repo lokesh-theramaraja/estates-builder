@@ -1,0 +1,10 @@
+{
+  "application": "incident_major_event",
+  "workflow": "Service desk operators declare a major incident, assign an incident commander, and maintain an audited update cadence.",
+  "validation": "A major incident cannot be resolved until customer impact, recovery validation, and communication closure are recorded.",
+  "events": [
+    "workflow.accepted",
+    "workflow.rejected"
+  ],
+  "dataClassification": "synthetic; no real customer data"
+}

@@ -1,0 +1,10 @@
+{
+  "application": "invoice_exception_reconciliation",
+  "workflow": "The attended robot compares invoice header totals to purchase-order receipts and queues mismatches for a human reviewer.",
+  "validation": "The robot does not approve or post an invoice when a line amount, supplier identifier, or receiving quantity is inconsistent.",
+  "events": [
+    "workflow.accepted",
+    "workflow.rejected"
+  ],
+  "dataClassification": "synthetic; no real customer data"
+}

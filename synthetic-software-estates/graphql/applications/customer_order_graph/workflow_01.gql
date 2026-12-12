@@ -1,0 +1,15 @@
+type Query {
+  workItem(reference: ID!): WorkItem
+}
+
+type Mutation {
+  requestReview(reference: ID!, reason: String!): ReviewRequest!
+}
+
+type WorkItem {
+  reference: ID!
+  state: String!
+  workflowSummary: String!
+}
+
+type ReviewRequest { accepted: Boolean!, message: String! }

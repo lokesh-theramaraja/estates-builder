@@ -1,0 +1,9 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="TravelExceptionForm">
+  <StackPanel>
+    <TextBlock Text="Travel Exception Approval" FontSize="20"/>
+    <TextBox x:Name="BusinessPurpose" AutomationProperties.Name="Business purpose"/>
+    <TextBox x:Name="EstimatedCost" AutomationProperties.Name="Estimated cost"/>
+    <Button x:Name="SubmitRequest" Content="Submit for manager review"/>
+  </StackPanel>
+</Page>

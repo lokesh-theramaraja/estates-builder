@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="vendor_onboarding_process" owner="operations">
+  <workflow>The process gathers tax, banking, and risk attestations, then routes approval according to vendor spend tier.</workflow>
+  <rule>A vendor cannot be activated until sanctions screening and dual approval are recorded.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

@@ -1,0 +1,2 @@
+.workflow-state { font-weight: 600; border-left: 4px solid #386a83; padding: .5rem; }
+.workflow-state--blocked { border-color: #a33; background: #fff2f0; }

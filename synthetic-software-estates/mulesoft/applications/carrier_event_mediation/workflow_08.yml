@@ -1,0 +1,7 @@
+application: carrier_event_mediation
+workflow: "The integration normalizes carrier payloads, enriches them with shipment references, and publishes a canonical event."
+acceptanceRule: "Unmatched tracking references are quarantined with a correlation ID; transient partner errors are retried with bounded backoff."
+dataClassification: synthetic
+events:
+  accepted: workflow.accepted
+  rejected: workflow.rejected

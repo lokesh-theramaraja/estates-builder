@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="carrier_event_mediation" owner="operations">
+  <workflow>The integration normalizes carrier payloads, enriches them with shipment references, and publishes a canonical event.</workflow>
+  <rule>Unmatched tracking references are quarantined with a correlation ID; transient partner errors are retried with bounded backoff.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

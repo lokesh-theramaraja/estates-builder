@@ -1,0 +1,10 @@
+{
+  "application": "vendor_onboarding_process",
+  "workflow": "The process gathers tax, banking, and risk attestations, then routes approval according to vendor spend tier.",
+  "validation": "A vendor cannot be activated until sanctions screening and dual approval are recorded.",
+  "events": [
+    "workflow.accepted",
+    "workflow.rejected"
+  ],
+  "dataClassification": "synthetic; no real customer data"
+}

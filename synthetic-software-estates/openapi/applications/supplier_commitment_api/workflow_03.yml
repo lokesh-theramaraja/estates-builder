@@ -1,0 +1,17 @@
+openapi: 3.1.0
+info:
+  title: Supplier Commitment API
+  version: 1.0.0
+  description: "Suppliers submit revised shipment commitments and procurement teams query the latest accepted date by purchase order."
+paths:
+  /commitments/{reference}:
+    put:
+      summary: Submit a revised delivery commitment
+      parameters:
+        - name: reference
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '202': { description: Accepted for validation }
+        '409': { description: Purchase-order line is closed }

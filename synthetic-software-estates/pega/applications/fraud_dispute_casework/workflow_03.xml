@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml name="fraud_dispute_casework" owner="operations">
+  <workflow>Caseworkers collect a dispute reason, validate transaction evidence, and route provisional-credit review to an authorized queue.</workflow>
+  <rule>A provisional credit is not recommended before transaction ownership and the dispute-window rule are confirmed.</rule>
+  <audit enabled="true" correlationKey="workReference"/>
+</xml>

@@ -1,0 +1,5 @@
+application claims_intake_workflow
+  displayName: "Claims Intake Workflow"
+  processModel: "claims_intake_workflow_approval"
+  recordType: WorkRequest
+  entryRule: "High-severity claims are routed to a licensed adjuster and cannot enter assessment with missing loss date or policy reference."

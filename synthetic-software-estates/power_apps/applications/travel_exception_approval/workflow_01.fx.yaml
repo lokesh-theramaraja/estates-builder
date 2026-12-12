@@ -1,0 +1,4 @@
+kind: PowerFxFormula
+control: SubmitTravelException
+formula: =If(EstimatedCost > DelegatedLimit, "SecondApproval", "ManagerReview")
+validation: =!IsBlank(BusinessPurpose) && EstimatedCost > 0

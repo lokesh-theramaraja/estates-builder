@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="vendor_onboarding_process">
+  <process id="vendor_onboarding_process_approval" isExecutable="false">
+    <startEvent id="requestReceived"/>
+    <userTask id="validateEvidence" name="Validate required evidence"/>
+    <exclusiveGateway id="eligible"/>
+    <userTask id="routeForApproval" name="Route to authorized approver"/>
+    <endEvent id="decisionRecorded"/>
+    <documentation>A vendor cannot be activated until sanctions screening and dual approval are recorded.</documentation>
+  </process>
+</definitions>

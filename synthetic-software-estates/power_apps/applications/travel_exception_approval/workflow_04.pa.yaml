@@ -1,0 +1,4 @@
+kind: CanvasApp
+screen: TravelExceptionForm
+dataSource: TravelExceptionRequests
+submitAction: Patch(TravelExceptionRequests, Defaults(TravelExceptionRequests), Form.Updates)

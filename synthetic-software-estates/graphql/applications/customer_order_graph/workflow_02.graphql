@@ -1,0 +1,7 @@
+query OrderDeliveryTimeline($reference: ID!) {
+  workItem(reference: $reference) {
+    reference
+    state
+    workflowSummary
+  }
+}

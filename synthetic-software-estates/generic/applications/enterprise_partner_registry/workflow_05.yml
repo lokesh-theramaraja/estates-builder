@@ -1,0 +1,7 @@
+application: enterprise_partner_registry
+workflow: "Operations records partner capabilities, supported regions, contact routing, and onboarding status in a portable registry."
+acceptanceRule: "A partner is active only when its owner, supported region, and incident contact are present."
+dataClassification: synthetic
+events:
+  accepted: workflow.accepted
+  rejected: workflow.rejected

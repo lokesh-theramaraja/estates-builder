@@ -1,0 +1,10 @@
+{
+  "application": "fraud_dispute_casework",
+  "workflow": "Caseworkers collect a dispute reason, validate transaction evidence, and route provisional-credit review to an authorized queue.",
+  "validation": "A provisional credit is not recommended before transaction ownership and the dispute-window rule are confirmed.",
+  "events": [
+    "workflow.accepted",
+    "workflow.rejected"
+  ],
+  "dataClassification": "synthetic; no real customer data"
+}

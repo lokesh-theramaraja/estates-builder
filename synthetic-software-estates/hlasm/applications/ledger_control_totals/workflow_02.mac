@@ -1,0 +1,7 @@
+         MACRO
+&NAME    CHECKREF &FIELD
+         LTR   1,1
+         BNZ   &NAME..OK
+         ABEND 1001,DUMP
+&NAME..OK DS    0H
+         MEND
