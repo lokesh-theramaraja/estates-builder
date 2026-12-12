@@ -4,12 +4,12 @@
 
 - **Description:** Evaluates payment and lending risk, maintaining versioned policy, velocity, review-case, and decision-audit domain services.
 - **Lines of code:** 1,511 production source LOC (nonblank, non-comment Rust lines; tests excluded).
-- **Repo size:** 60.51 KiB (61,963 bytes; application directory footprint).
+- **Repo size:** 1321.22 KiB (1,352,930 bytes; regular files under this application directory).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Rust.
 - **Platform:** Rust Axum HTTP service and reusable rule library.
 - **Code objects count:** 96 named production declarations (types, methods, functions, and HTTP handlers).
-- **File types:** `.md`, `.rs`, `.sql`, `.toml`.
+- **File types:** `.jsonl`, `.md`, `.rs`, `.sql`, `.toml`.
 - **PII/PCI/other sensitive data:** Assessment subject identifiers, transaction amounts, failed-attempt and velocity signals, and review outcomes are sensitive metadata. The service does not store payment-card data or customer identity documents.
 
 ## Business
@@ -31,8 +31,12 @@ Each assessment stores a subject type (`PAYMENT` or `LOAN`), subject ID, decisio
 - `src/policy.rs` and `src/policy_registry.rs`: versioned rules and policy activation.
 - `src/velocity.rs`, `src/case_management.rs`, and `src/decision_audit.rs`: behavior aggregates, review queue lifecycle, and audit events.
 - `src/risk_service.rs`: assessment orchestration and dependency boundaries.
-- `src/main.rs`: health and HTTP assessment endpoints; `src/lib.rs`: reusable rule library and unit tests.
+- `src/main.rs`: health and HTTP assessment endpoints; `src/lib.rs`: reusable rule library, unit tests, and corpus regression coverage.
 - `database/schema.sql`: risk decision audit table and subject lookup index.
+
+## Quality Engineering
+
+Run `cargo test` from this directory. The test suite consumes all 3,500 rows in `testdata/risk_scenarios.jsonl`, checking explainable decisions, expected scores/reasons, and rejected subject, amount, and currency inputs against the Rust assessment library.
 
 ## Enterprise Graph
 

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "test": "tsc --module commonjs --moduleResolution node --target ES2022 --strict --skipLibCheck --outDir /tmp/aurelia-customer-portal-tests src/domain.ts tests/domain-corpus.test.ts && node /tmp/aurelia-customer-portal-tests/tests/domain-corpus.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",

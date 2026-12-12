@@ -4,12 +4,12 @@
 
 - **Description:** Manages loan products, application intake, eligibility and underwriting, document checklists, reviewer decisions, and repayment estimates.
 - **Lines of code:** 1,768 production source LOC (nonblank, non-comment Python lines; tests excluded).
-- **Repo size:** 84.83 KiB (86,870 bytes; application directory footprint).
+- **Repo size:** 2568.99 KiB (2,630,649 bytes; regular files under this application directory).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Python.
 - **Platform:** FastAPI service, Python 3.11+.
 - **Code objects count:** 107 named production declarations (types, methods, functions, and API routes).
-- **File types:** `.md`, `.py`, `.sql`, `.toml`.
+- **File types:** `.jsonl`, `.md`, `.py`, `.sql`, `.toml`.
 - **PII/PCI/other sensitive data:** Customer identifiers, employment and income/debt data, credit-check consent, and proof-of-address checklist metadata are sensitive. No document images, payment-card data, or actual customer records are present.
 
 ## Business
@@ -28,8 +28,12 @@ Each `LoanApplication` references a Core Banking Ledger `customer_id` without ow
 
 - `app.py`: request/response models, Core/Risk HTTP integration, loan product and application routes, reviewer workflow, document checklist and repayment schedule APIs.
 - `application_workflow.py`, `underwriting.py`, `repayment_schedule.py`, `product_catalog.py`, `document_checklist.py`, and `lending_domain.py`: application state, affordability rules, loan calculations, product constraints, documents, and shared domain types.
-- `test_app.py`: request validation, domain workflows, underwriting decisions, and API behavior.
+- `test_app.py` and `test_corpus.py`: request validation, workflow transitions, underwriting decisions, repayment calculations, and 3,200 scenario-driven intake checks.
 - `database/schema.sql`: relational application schema and customer/time query index.
+
+## Quality Engineering
+
+Run `python -m pytest` from this directory. `testdata/loan_scenarios.jsonl` holds deterministic test customer UUIDs, supported product/currency combinations, affordability inputs, policy outcomes, and rejected amount/currency/risk cases. The pytest harness consumes every row through the workflow, underwriting, and repayment functions.
 
 ## Enterprise Graph
 

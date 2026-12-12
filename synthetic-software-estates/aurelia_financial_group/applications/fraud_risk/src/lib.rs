@@ -63,6 +63,61 @@ pub fn assess(request: &AssessmentRequest) -> Result<AssessmentDecision, &'stati
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashSet;
+
+    #[derive(Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct CorpusScenario {
+        scenario_id: String,
+        channel: String,
+        region: String,
+        portfolio: String,
+        expected_outcome: String,
+        expected_reason: String,
+        expected_score: Option<u16>,
+        request: AssessmentRequest,
+    }
+
+    #[test]
+    fn risk_scenario_corpus_matches_policy_decisions_and_rejections() {
+        let corpus = include_str!("../testdata/risk_scenarios.jsonl");
+        let rows: Vec<CorpusScenario> = corpus
+            .lines()
+            .map(|line| serde_json::from_str(line).expect("scenario row must be valid JSON"))
+            .collect();
+        assert!(rows.len() >= 2_500, "risk corpus must retain meaningful scale");
+        let mut ids = HashSet::new();
+        let mut accepted = 0;
+        let mut rejected = 0;
+
+        for row in &rows {
+            assert!(ids.insert(&row.scenario_id), "duplicate scenario {}", row.scenario_id);
+            assert!(row.scenario_id.starts_with("RSK-"));
+            assert!(!row.channel.is_empty());
+            assert!(row.region.len() == 2);
+            assert!(matches!(row.portfolio.as_str(), "RETAIL" | "CONSUMER_LENDING"));
+            match row.expected_outcome.as_str() {
+                "REJECTED" => {
+                    let error = assess(&row.request).expect_err("invalid request must be rejected");
+                    assert_eq!(error, row.expected_reason, "{}", row.scenario_id);
+                    rejected += 1;
+                }
+                expected => {
+                    let result = assess(&row.request).expect("valid risk request must be assessed");
+                    assert_eq!(result.decision, expected, "{}", row.scenario_id);
+                    assert_eq!(result.reason_code, row.expected_reason, "{}", row.scenario_id);
+                    assert_eq!(Some(result.score), row.expected_score);
+                    assert!(!result.policy_version.is_empty());
+                    assert!(!result.evidence.is_empty());
+                    accepted += 1;
+                }
+            }
+        }
+
+        assert!(accepted > 1_500);
+        assert!(rejected > 100);
+        assert_eq!(ids.len(), rows.len());
+    }
 
     fn request(amount_minor: i64, account_age_days: u32, failed: u8) -> AssessmentRequest {
         AssessmentRequest {

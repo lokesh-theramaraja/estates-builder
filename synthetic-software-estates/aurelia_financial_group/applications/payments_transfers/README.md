@@ -4,12 +4,12 @@
 
 - **Description:** Orchestrates domestic transfers through risk, customer/day limits, payment lifecycle tracking, beneficiary controls, and scheduled-transfer domain workflows.
 - **Lines of code:** 1,489 production source LOC (nonblank, non-comment C# lines; tests excluded).
-- **Repo size:** 68.96 KiB (70,620 bytes; application directory footprint).
+- **Repo size:** 2070.67 KiB (2,120,363 bytes; regular files under this application directory).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** C#.
 - **Platform:** ASP.NET Core 8 minimal API.
 - **Code objects count:** 101 named production declarations (types, methods, functions, and API entrypoints).
-- **File types:** `.cs`, `.csproj`, `.md`, `.sql`.
+- **File types:** `.cs`, `.csproj`, `.jsonl`, `.md`, `.sql`.
 - **PII/PCI/other sensitive data:** Customer/account identifiers, beneficiary details, transfer amounts, and audit metadata are sensitive. No cardholder data, live credentials, or real customer records are present.
 
 ## Business
@@ -32,7 +32,12 @@ The ASP.NET Core endpoint requires an idempotency header. `PaymentService` scope
 - `PaymentLifecycleRegistry.cs`: payment status transitions, optimistic versions, review resolution, and event history.
 - `BeneficiaryDirectory.cs`: verification evidence, status changes, ownership scoping, and beneficiary limits.
 - `ScheduledTransferService.cs`: recurring schedules, worker leases, deterministic occurrence keys, retries, pause/resume, and cancellation.
+- `tests/CorpusHarness.cs`: dependency-free .NET console regression harness for 3,500 customer/day-limit and beneficiary-review scenarios, including idempotency conflicts.
 - `database/schema.sql`: payment status and idempotency constraints.
+
+## Quality Engineering
+
+Run `dotnet run --project tests/CorpusHarness.csproj` from this directory. The console harness references the application project and checks every deterministic record in `testdata/payment_scenarios.jsonl` against `PaymentLimitPolicy`, including prior-day usage, per-transfer limits, daily amount/count limits, and review outcomes.
 
 ## Enterprise Graph
 

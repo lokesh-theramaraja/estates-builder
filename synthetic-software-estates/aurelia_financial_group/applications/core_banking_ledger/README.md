@@ -4,12 +4,12 @@
 
 - **Description:** System of record for customer identities, deposit accounts, balanced transfers, and supporting banking operations.
 - **Lines of code:** 1,536 production source LOC (nonblank, non-comment Java lines; tests excluded).
-- **Repo size:** 84.62 KiB (86,654 bytes; application directory footprint).
+- **Repo size:** 2078.52 KiB (2,128,409 bytes; regular files under this application directory).
 - **Ecosystem scale:** Medium banking ecosystem (6 applications).
 - **Programming language:** Java.
 - **Platform:** Spring Boot 3 / Java 17 HTTP service; Maven.
 - **Code objects count:** 133 named production declarations (types, methods, and endpoints).
-- **File types:** `.java`, `.md`, `.sql`, `.xml`.
+- **File types:** `.java`, `.jsonl`, `.md`, `.sql`, `.xml`.
 - **PII/PCI/other sensitive data:** Customer legal name, email, postal address, KYC status, account identifiers, and balances are sensitive data fields. Test data uses a reserved `.test` address; no payment-card data or live customer records are present.
 
 ## Business
@@ -33,7 +33,12 @@ The Spring Boot service exposes pending customer registration, KYC activation, a
 - `LedgerService.LedgerEntry`: immutable signed ledger line; each posting writes a balanced pair.
 - `LedgerApplication` and `LedgerController`: Spring Boot application and REST endpoints.
 - `LedgerServiceTest` and `BankingOperationsTest`: cover balanced posting, duplicate retry, insufficient funds, profile/product rules, holds, statements, transfer limits, and reconciliation.
+- `LedgerScenarioCorpusTest`: executes 3,200 settlement cases and verifies balances, balanced entry pairs, idempotent retry, and rejection invariants.
 - `database/schema.sql`: customer, account, transaction, and entry constraints.
+
+## Quality Engineering
+
+Run `mvn test` from this directory. `testdata/ledger_scenarios.jsonl` contains deterministic, non-personal account identifiers, multiple currencies and channels, valid posting cases, and insufficient-funds, frozen-account, and currency-mismatch cases. The JUnit corpus test parses and exercises every row against `LedgerService`.
 
 ## Enterprise Graph
 
