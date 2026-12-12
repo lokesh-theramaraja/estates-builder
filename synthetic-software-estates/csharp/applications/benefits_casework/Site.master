@@ -1,0 +1,18 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs"
+    Inherits="Meridian.Benefits.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><asp:ContentPlaceHolder ID="PageTitle" runat="server">Benefits Casework</asp:ContentPlaceHolder></title>
+  <link href="Content/benefits.css" rel="stylesheet" />
+</head>
+<body>
+  <form id="MainForm" runat="server">
+    <header><a href="BenefitsRequest.aspx">Aurelia Benefits</a></header>
+    <main><asp:ContentPlaceHolder ID="MainContent" runat="server" /></main>
+    <footer><asp:Literal ID="EnvironmentLabel" runat="server" /></footer>
+  </form>
+</body>
+</html>

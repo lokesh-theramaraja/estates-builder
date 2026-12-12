@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="ValidateBenefitsBuildSettings" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(TargetFrameworkVersion)' != 'v4.8'"
+           Text="Benefits Casework requires the .NET Framework 4.8 target." />
+  </Target>
+</Project>

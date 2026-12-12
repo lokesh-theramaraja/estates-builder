@@ -1,0 +1,11 @@
+<browsers>
+  <browser id="AureliaBenefitsDesktop" parentID="Default">
+    <identification>
+      <userAgent match="(Chrome|Firefox|Edg)/" />
+    </identification>
+    <capabilities>
+      <capability name="supportsCallback" value="true" />
+      <capability name="supportsJavaScript" value="true" />
+    </capabilities>
+  </browser>
+</browsers>

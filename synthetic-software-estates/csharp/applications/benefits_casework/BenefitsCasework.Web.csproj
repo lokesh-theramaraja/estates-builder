@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="build/Benefits.Common.props" />
+  <PropertyGroup>
+    <ProjectGuid>{1F7D8300-2B9D-469A-9C36-1A113A9D0E01}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Meridian.Benefits</RootNamespace>
+    <AssemblyName>BenefitsCasework.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="BenefitsCasework.Legacy.vbproj">
+      <Project>{F49611F4-46C9-49F2-94D8-8B1FA742C702}</Project>
+      <Name>BenefitsCasework.Legacy</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Global.asax.cs"><DependentUpon>Global.asax</DependentUpon></Compile>
+    <Compile Include="workflow_02.ascx.cs"><DependentUpon>workflow_02.ascx</DependentUpon></Compile>
+    <Compile Include="workflow_02.ascx.designer.cs"><DependentUpon>workflow_02.ascx</DependentUpon></Compile>
+    <Compile Include="workflow_03.ashx.cs"><DependentUpon>workflow_03.ashx</DependentUpon></Compile>
+    <Compile Include="workflow_04.asmx.cs"><DependentUpon>workflow_04.asmx</DependentUpon></Compile>
+    <Compile Include="services\BenefitsWorkflow.svc.cs"><DependentUpon>BenefitsWorkflow.svc</DependentUpon></Compile>
+    <Compile Include="BenefitsRequest.aspx.cs"><DependentUpon>BenefitsRequest.aspx</DependentUpon></Compile>
+    <Compile Include="BenefitsRequest.aspx.designer.cs"><DependentUpon>BenefitsRequest.aspx</DependentUpon></Compile>
+    <Compile Include="Site.master.cs"><DependentUpon>Site.master</DependentUpon></Compile>
+    <Compile Include="Site.master.designer.cs"><DependentUpon>Site.master</DependentUpon></Compile>
+    <Compile Include="src\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="BenefitsRequest.aspx" />
+    <Content Include="BenefitsSummary.aspx" />
+    <Content Include="workflow_02.ascx" />
+    <Content Include="workflow_03.ashx" />
+    <Content Include="workflow_04.asmx" />
+    <Content Include="Site.master" />
+    <Content Include="Web.config" />
+    <Content Include="*.dbml" />
+    <Content Include="*.feature" />
+    <Content Include="Web.sitemap" />
+    <Content Include="database\*.sql" />
+    <Content Include="services\*.svc" />
+    <Content Include="*.xsd" />
+    <Content Include="*.yaml" />
+    <Content Include="*.yml" />
+    <Content Include="App_Browsers\*.browser" />
+    <Content Include="App_GlobalResources\*.resx" />
+    <Content Include="App_Themes\Benefits\*.skin" />
+    <Content Include="Properties\*.settings" />
+    <Content Include="Properties\PublishProfiles\*.pubxml" />
+    <Content Include="BenefitsCasework.nuspec" />
+    <Content Include="BenefitsPolicyReview.csx" />
+    <Content Include="data\*.edmx" />
+    <Content Include="Content\**\*" />
+    <Content Include="Scripts\**\*" />
+  </ItemGroup>
+  <Import Project="build/Benefits.Common.targets" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

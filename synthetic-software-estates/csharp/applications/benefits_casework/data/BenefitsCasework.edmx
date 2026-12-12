@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0"
+    xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Runtime>
+    <edmx:ConceptualModels>
+      <Schema Namespace="BenefitsModel" Alias="Self"
+          xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BenefitChangeRequest">
+          <Key><PropertyRef Name="Reference" /></Key>
+          <Property Name="Reference" Type="String" Nullable="false" MaxLength="40" />
+          <Property Name="EmployeeId" Type="String" Nullable="false" MaxLength="24" />
+          <Property Name="PlanCode" Type="String" Nullable="false" MaxLength="32" />
+          <Property Name="EffectiveDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="24" />
+          <Property Name="Version" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BenefitPlan">
+          <Key><PropertyRef Name="PlanCode" /></Key>
+          <Property Name="PlanCode" Type="String" Nullable="false" MaxLength="32" />
+          <Property Name="DisplayName" Type="String" Nullable="false" MaxLength="80" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="BenefitsEntities">
+          <EntitySet Name="BenefitChangeRequests" EntityType="BenefitsModel.BenefitChangeRequest" />
+          <EntitySet Name="BenefitPlans" EntityType="BenefitsModel.BenefitPlan" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <edmx:StorageModels>
+      <Schema Namespace="BenefitsStore" Alias="Self"
+          Provider="System.Data.SqlClient" ProviderManifestToken="2012"
+          xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BenefitChangeRequest">
+          <Key><PropertyRef Name="Reference" /></Key>
+          <Property Name="Reference" Type="varchar" Nullable="false" MaxLength="40" />
+          <Property Name="EmployeeId" Type="varchar" Nullable="false" MaxLength="24" />
+          <Property Name="PlanCode" Type="varchar" Nullable="false" MaxLength="32" />
+          <Property Name="EffectiveDate" Type="date" Nullable="false" />
+          <Property Name="Status" Type="varchar" Nullable="false" MaxLength="24" />
+          <Property Name="Version" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BenefitPlan">
+          <Key><PropertyRef Name="PlanCode" /></Key>
+          <Property Name="PlanCode" Type="varchar" Nullable="false" MaxLength="32" />
+          <Property Name="DisplayName" Type="nvarchar" Nullable="false" MaxLength="80" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="BenefitsStore">
+          <EntitySet Name="BenefitChangeRequests" EntityType="BenefitsStore.BenefitChangeRequest"
+              Schema="dbo" Table="BenefitChangeRequest" />
+          <EntitySet Name="BenefitPlans" EntityType="BenefitsStore.BenefitPlan"
+              Schema="dbo" Table="BenefitPlan" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BenefitsStore" CdmEntityContainer="BenefitsEntities">
+          <EntitySetMapping Name="BenefitChangeRequests">
+            <EntityTypeMapping TypeName="BenefitsModel.BenefitChangeRequest">
+              <MappingFragment StoreEntitySet="BenefitChangeRequests">
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="PlanCode" ColumnName="PlanCode" />
+                <ScalarProperty Name="EffectiveDate" ColumnName="EffectiveDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BenefitPlans">
+            <EntityTypeMapping TypeName="BenefitsModel.BenefitPlan">
+              <MappingFragment StoreEntitySet="BenefitPlans">
+                <ScalarProperty Name="PlanCode" ColumnName="PlanCode" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+</edmx:Edmx>

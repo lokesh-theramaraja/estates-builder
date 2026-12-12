@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database Name="AureliaBenefits" Class="BenefitsDataContext"
+          xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.BenefitChangeRequest" Member="BenefitChangeRequests">
+    <Type Name="Meridian.Benefits.Domain.BenefitsChangeRequest">
+      <Column Name="Reference" Member="Reference" Type="System.String" DbType="VarChar(40) NOT NULL"
+              IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="EmployeeId" Member="EmployeeId" Type="System.String" DbType="VarChar(24) NOT NULL"
+              CanBeNull="false" />
+      <Column Name="PlanCode" Member="PlanCode" Type="System.String" DbType="VarChar(32) NOT NULL"
+              CanBeNull="false" />
+      <Column Name="EffectiveDate" Member="EffectiveDate" Type="System.DateTime" DbType="Date NOT NULL"
+              CanBeNull="false" />
+      <Column Name="Status" Member="Status" Type="System.String" DbType="VarChar(24) NOT NULL"
+              CanBeNull="false" />
+      <Column Name="Version" Member="Version" Type="System.Int32" DbType="Int NOT NULL"
+              CanBeNull="false" />
+    </Type>
+  </Table>
+</Database>

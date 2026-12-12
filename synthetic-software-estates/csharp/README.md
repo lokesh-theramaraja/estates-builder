@@ -16,8 +16,8 @@ The application validates business requests at intake, records an explicit decis
 
 ## Required Artefacts
 
-The application contains meaningful workflow-specific files with these requested suffixes: `.asax`, `.ascx`, `.ashx`, `.asmx`.
+`benefits_casework` includes application-specific artifacts for every requested suffix: `.asax`, `.asax.cs`, `.ascx`, `.ascx.cs`, `.ascx.designer.cs`, `.ashx`, `.ashx.cs`, `.asmx`, `.asmx.cs`, `.aspx`, `.aspx.cs`, `.aspx.designer.cs`, `.aspx.vb`, `.browser`, `.config`, `.cs`, `.csproj`, `.css`, `.csx`, `.dbml`, `.edmx`, `.feature`, `.js`, `.master`, `.master.cs`, `.nuspec`, `.props`, `.pubxml`, `.resx`, `.settings`, `.sitemap`, `.skin`, `.sln`, `.sql`, `.svc`, `.svc.cs`, `.targets`, `.vb`, `.vbproj`, `.xsd`, `.yaml`, and `.yml`. The application README records each artifact's role and the compound suffixes used by ASP.NET code-behind files.
 
-## Security, Data, and Limitations
+## Security and Data
 
-All examples use synthetic data. Apply least-privilege roles, externalize secrets, and retain an auditable correlation identifier. Native vendor packaging or compilation is not claimed.
+The workflow uses Windows authentication, parameterized SQL, transactionally persisted audit events, and correlation IDs for request tracing. Employee identifiers, selected benefit plans, and case outcomes are sensitive HR data; restrict them to authorized employees and benefits staff.

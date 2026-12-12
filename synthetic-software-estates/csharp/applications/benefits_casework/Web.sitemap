@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode url="BenefitsRequest.aspx" title="Benefit request" description="Submit an eligible benefit change">
+    <siteMapNode url="BenefitsSummary.aspx" title="Enrollment window" description="Review enrollment dates and available plans" />
+  </siteMapNode>
+</siteMap>

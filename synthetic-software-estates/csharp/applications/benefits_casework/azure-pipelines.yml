@@ -1,0 +1,21 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: windows-latest
+
+steps:
+  - task: NuGetToolInstaller@1
+  - task: VSBuild@1
+    inputs:
+      solution: BenefitsCasework.sln
+      vsVersion: latest
+      configuration: Release
+      platform: Any CPU
+      msbuildArgs: /p:TargetFrameworkVersion=v4.8
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: $(Build.SourcesDirectory)/artifacts
+      ArtifactName: benefits-casework

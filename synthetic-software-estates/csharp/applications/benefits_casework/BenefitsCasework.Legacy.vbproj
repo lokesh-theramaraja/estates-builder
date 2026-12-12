@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="build/Benefits.Common.props" />
+  <PropertyGroup>
+    <ProjectGuid>{F49611F4-46C9-49F2-94D8-8B1FA742C702}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Meridian.Benefits.Legacy</RootNamespace>
+    <AssemblyName>BenefitsCasework.Legacy</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <Optimize>true</Optimize>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BenefitsPlanFormatter.vb" />
+    <Compile Include="BenefitsSummary.aspx.vb"><DependentUpon>BenefitsSummary.aspx</DependentUpon></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BenefitsSummary.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

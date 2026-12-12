@@ -1,0 +1,23 @@
+policy:
+  name: employee-benefit-open-enrollment
+  version: 2026.1
+  enrollment:
+    start: 2026-11-01
+    end: 2027-01-31
+  plans:
+    - code: MEDICAL_STANDARD
+      category: medical
+      requiresReview: true
+    - code: MEDICAL_PLUS
+      category: medical
+      requiresReview: true
+    - code: DENTAL_BASIC
+      category: dental
+      requiresReview: true
+    - code: VISION
+      category: vision
+      requiresReview: true
+  requestRules:
+    employeeIdPattern: "^[A-Z0-9-]{4,24}$"
+    decisionStateOnSubmit: PENDING_REVIEW
+    idempotencyScope: request-reference

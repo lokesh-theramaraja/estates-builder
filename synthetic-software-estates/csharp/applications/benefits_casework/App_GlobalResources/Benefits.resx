@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="EmployeeIdLabel" xml:space="preserve"><value>Employee identifier</value></data>
+  <data name="PlanCodeLabel" xml:space="preserve"><value>Benefit plan</value></data>
+  <data name="EffectiveDateLabel" xml:space="preserve"><value>Effective date</value></data>
+  <data name="RequestPending" xml:space="preserve"><value>Your change request has been submitted for review.</value></data>
+</root>
